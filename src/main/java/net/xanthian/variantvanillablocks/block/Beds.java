@@ -2,7 +2,6 @@ package net.xanthian.variantvanillablocks.block;
 
 import java.util.*;
 import net.minecraft.block.*;
-import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.item.BedItem;
 import net.minecraft.item.Item;
 import net.minecraft.registry.*;
@@ -31,7 +30,6 @@ public final class Beds {
                 Registry.register(Registries.ITEM, id, new BedItem(block, new Item.Settings().maxCount(1)));
                 MOD_BEDS.put(id, block);
                 VARIANTS.put(block, new Variant(wood, color, block));
-                BlockEntityType.BED.addSupportedBlock(block);
             }
         }
     }

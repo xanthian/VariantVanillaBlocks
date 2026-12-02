@@ -8,6 +8,7 @@
     "PistonBlockEntityRendererMixin"
   ],
   "mixins": [
+    "BlockEntityTypeAccessor",
     "AllayEntityMixin",
     "JukeboxPlayableComponentMixin",
     "ParrotEntityMixin",

@@ -8,6 +8,7 @@ import net.xanthian.variantvanillablocks.entity.EntityInitialise;
 import net.xanthian.variantvanillablocks.utils.ModCreativeTab;
 import net.xanthian.variantvanillablocks.utils.ModPOITypes;
 import net.xanthian.variantvanillablocks.utils.ModRegistries;
+import net.xanthian.variantvanillablocks.utils.BlockEntitySupport;
 import net.xanthian.variantvanillablocks.utils.WoodRecipeResults;
 import net.xanthian.variantvanillablocks.utils.WorkstationBlocks;
 
@@ -46,11 +47,14 @@ public class Initialise implements ModInitializer {
         ModPOITypes.init();
         ShowcaseCommand.register();
 
-        BlockFamily.BARRELS.variants().values().forEach(BlockEntityType.BARREL::addSupportedBlock);
-        BlockFamily.BEEHIVES.variants().values().forEach(BlockEntityType.BEEHIVE::addSupportedBlock);
-        BlockFamily.LECTERNS.variants().values().forEach(BlockEntityType.LECTERN::addSupportedBlock);
-        BlockFamily.SMOKERS.variants().values().forEach(BlockEntityType.SMOKER::addSupportedBlock);
-        BlockFamily.CHISELED_BOOKSHELVES.variants().values().forEach(BlockEntityType.CHISELED_BOOKSHELF::addSupportedBlock);
+        BlockEntitySupport.addBlocks(BlockEntityType.BARREL, Barrels.MOD_BARRELS.values());
+        BlockEntitySupport.addBlocks(BlockEntityType.BEEHIVE, Beehives.MOD_BEEHIVES.values());
+        BlockEntitySupport.addBlocks(BlockEntityType.LECTERN, Lecterns.MOD_LECTERNS.values());
+        BlockEntitySupport.addBlocks(BlockEntityType.SMOKER, Smokers.MOD_SMOKERS.values());
+        BlockEntitySupport.addBlocks(BlockEntityType.CHISELED_BOOKSHELF, ChiseledBookshelves.MOD_CHISELED_BOOKSHELVES.values());
+        BlockEntitySupport.addBlocks(BlockEntityType.BED, Beds.MOD_BEDS.values());
+        BlockEntitySupport.addBlocks(BlockEntityType.CRAFTER, Crafters.MOD_CRAFTERS.values());
+        BlockEntitySupport.addBlocks(BlockEntityType.JUKEBOX, Jukeboxes.MOD_JUKEBOXES.values());
         // Hooks queried by another initializer before this point safely retain vanilla results.
         WoodRecipeResults.initialize();
         WorkstationBlocks.initialize();

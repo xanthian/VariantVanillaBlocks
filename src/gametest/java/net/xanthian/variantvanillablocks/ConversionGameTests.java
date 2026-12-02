@@ -12,6 +12,33 @@ import net.xanthian.variantvanillablocks.block.BlockFamily;
 
 public class ConversionGameTests implements FabricGameTest {
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void immutableSupportedBlockSetsPreserveExistingAndNewMembers(TestContext context) {
+        var type = net.minecraft.block.entity.BlockEntityType.BARREL;
+        var access = (net.xanthian.variantvanillablocks.mixin.BlockEntityTypeAccessor) (Object) type;
+        var original = access.variantvanillablocks$getBlocks();
+        try {
+            access.variantvanillablocks$setBlocks(java.util.Set.copyOf(original));
+            boolean reproduced = false;
+            try { type.addSupportedBlock(net.minecraft.block.Blocks.STONE); }
+            catch (UnsupportedOperationException expected) { reproduced = true; }
+            context.assertTrue(reproduced, "Fixture must reproduce immutable addSupportedBlock crash");
+            net.xanthian.variantvanillablocks.utils.BlockEntitySupport.addBlocks(type, java.util.List.of(net.minecraft.block.Blocks.STONE));
+            context.assertTrue(access.variantvanillablocks$getBlocks().containsAll(original)
+                    && type.supports(net.minecraft.block.Blocks.STONE.getDefaultState()), "Registration lost prior supported blocks");
+            type.addSupportedBlock(net.minecraft.block.Blocks.DIRT);
+            context.assertTrue(type.supports(net.minecraft.block.Blocks.DIRT.getDefaultState()), "Later Fabric registrations must still work");
+            net.xanthian.variantvanillablocks.utils.BlockEntitySupport.addBlocks(type, java.util.List.of(net.minecraft.block.Blocks.STONE));
+            var expected = new java.util.HashSet<>(original);
+            expected.add(net.minecraft.block.Blocks.STONE);
+            expected.add(net.minecraft.block.Blocks.DIRT);
+            context.assertTrue(access.variantvanillablocks$getBlocks().equals(expected), "Repeated registration lost or duplicated blocks");
+        } finally {
+            access.variantvanillablocks$setBlocks(original);
+        }
+        context.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void showcaseRequiresCreativePlayerAndOperatorPermission(TestContext context) {
         var node = context.getWorld().getServer().getCommandManager().getDispatcher().getRoot().getChild("vvb");
         context.assertTrue(node != null, "Showcase command missing");

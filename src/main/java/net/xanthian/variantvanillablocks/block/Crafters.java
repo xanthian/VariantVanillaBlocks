@@ -3,7 +3,6 @@ package net.xanthian.variantvanillablocks.block;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.block.*;
-import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.util.Identifier;
 
 public final class Crafters {
@@ -37,6 +36,5 @@ public final class Crafters {
 
     private static void registerBlock(String name, Block block) {
         BlockRegistration.register(name, block, MOD_CRAFTERS);
-        BlockEntityType.CRAFTER.addSupportedBlock(block);
     }
 }

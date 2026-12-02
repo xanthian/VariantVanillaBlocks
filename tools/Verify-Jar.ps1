@@ -68,11 +68,20 @@ foreach($entry in $zip.Entries | Where-Object {$_.FullName -like 'assets/variant
     }
 }
 # Generated block artwork may replace hand-authored PNGs. Branding stays in resources.
+foreach ($tab in @('blocks', 'beds')) {
+    $texture="textures/gui/container/creative_inventory/tab_variantvanilla$tab.png"
+    if (!$zip.GetEntry("assets/variantvanillablocks/$texture")) { throw "Missing creative tab artwork: $tab" }
+    if ($zip.GetEntry("assets/minecraft/$texture")) { throw "Creative tab artwork remains in the minecraft namespace: $tab" }
+}
 $retiredTextures=@('blackstone_grindstone_round','blackstone_grindstone_side','smithing_table_top')
-$assets=git ls-files '*.png'
+$assets=git ls-files --cached --others --exclude-standard '*.png'
 foreach($file in $assets) {
     if($file -notmatch '^src/main/(resources|generated)/(.+)$') {continue}
     $relative=$Matches[2]
+    # Resolve tracked branding paths during a namespace move before the rename is committed.
+    if (!(Test-Path -LiteralPath $file) -and $relative -match '^assets/minecraft/(textures/gui/container/creative_inventory/tab_variantvanilla(?:blocks|beds)\.png)$') {
+        $relative="assets/variantvanillablocks/$($Matches[1])"
+    }
     $retired=$retiredTextures | Where-Object { $relative -eq "assets/variantvanillablocks/textures/block/$_.png" }
     if($retired -and !(Test-Path -LiteralPath $file)) {
         if($zip.GetEntry($relative)){throw "Unused legacy texture is still packaged: $relative"}
@@ -86,6 +95,7 @@ foreach($file in $assets) {
         continue
     }
     $disk=$file
+    if(!(Test-Path -LiteralPath $disk)){$disk=Join-Path "$PSScriptRoot/../src/main/resources" $relative}
     if(!(Test-Path -LiteralPath $disk)){$disk=Join-Path "$PSScriptRoot/../src/main/generated" $relative}
     if(!(Test-Path -LiteralPath $disk)){throw "Missing replacement for $file"}
     $entry=$zip.GetEntry($relative); if(!$entry) {throw "Missing packaged asset $file"}

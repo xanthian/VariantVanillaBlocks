@@ -2,12 +2,14 @@ package net.xanthian.variantvanillablocks;
 
 import net.fabricmc.loader.api.entrypoint.PreLaunchEntrypoint;
 
-/** Applies renderer mixins in a real client environment before any window or world is created. */
+/** Applies GUI, tab and renderer mixins in a client environment before any window or world is created. */
 public final class ClientMixinChecks implements PreLaunchEntrypoint {
     @Override
     public void onPreLaunch() {
         if (!Boolean.getBoolean("variantvanillablocks.checkClientMixins")) return;
         String[] targets = {
+                "net.minecraft.client.gui.screen.ingame.HandledScreen",
+                "net.minecraft.item.ItemGroup",
                 "net.minecraft.client.render.block.entity.BedBlockEntityRenderer",
                 "net.minecraft.client.render.block.entity.ChestBlockEntityRenderer",
                 "net.minecraft.client.render.block.entity.PistonBlockEntityRenderer"
@@ -17,7 +19,7 @@ public final class ClientMixinChecks implements PreLaunchEntrypoint {
         } catch (ClassNotFoundException exception) {
             throw new IllegalStateException("Client renderer mixin validation failed", exception);
         }
-        System.out.println("VVB client mixin check passed: all three renderer classes transformed without opening a window.");
+        System.out.println("VVB client mixin check passed: GUI, tab and renderer classes transformed without opening a window.");
         System.exit(0);
     }
 }

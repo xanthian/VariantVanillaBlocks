@@ -18,7 +18,6 @@ public class DataGenerator implements DataGeneratorEntrypoint {
         pack.addProvider(LangFileGenerator::new);
         pack.addProvider(VanillaNameGenerator::new);
         pack.addProvider(MusicAdvancementGenerator::new);
-        pack.addProvider(BedTabGenerator::new);
         pack.addProvider(TextureGenerator::new);
 
     }

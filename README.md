@@ -1,6 +1,8 @@
 <h1 align="center"># Variant Vanilla Blocks #</h1>
 
-Current mod version: **2.2.1**, targeting Minecraft **1.21.1**. The version follows `MAJOR.MINOR.PATCH`; the 2.2 feature release and its patches preserve existing block and block-entity IDs.
+Current mod version: **2.3.0**, targeting Minecraft **1.21.1**. The version follows `MAJOR.MINOR.PATCH`; this backward-compatible feature release preserves existing block and block-entity IDs.
+
+Both creative-tab icons cycle through the available woods and block types or bed colors once per second. Their background artwork is maintained as static PNGs under `assets/variantvanillablocks/textures/gui/container/creative_inventory/`. Barrel, smoker, crafter, crafting table, cartography table and loom inventories show their wood-specific names, with long titles fitted to the five workstation GUIs. Native container custom names and locks retain precedence; runtime tests cover named-item placement, `/data` updates, saved names and locks, both halves of double chests, and active smoker light levels.
 
 <p align="center">
 <img src="https://media.discordapp.net/attachments/1020675523015356467/1119589055022256251/image.png">

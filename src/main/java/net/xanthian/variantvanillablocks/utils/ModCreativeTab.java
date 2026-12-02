@@ -32,7 +32,7 @@ public class ModCreativeTab {
                         Arrays.stream(ExtraVariants.WOODS).sorted().forEach(wood ->
                                 families.forEach(family -> entries.add(family.forWood(wood))));
                     })
-                    .texture(Identifier.ofVanilla("textures/gui/container/creative_inventory/tab_variantvanillablocks.png")).noRenderedName().build());
+                    .texture(Identifier.of(Initialise.MOD_ID, "textures/gui/container/creative_inventory/tab_variantvanillablocks.png")).noRenderedName().build());
 
     public static final ItemGroup BED_ITEM_GROUP = Registry.register(Registries.ITEM_GROUP,
             Identifier.of(Initialise.MOD_ID, "variantvanillabeds"),

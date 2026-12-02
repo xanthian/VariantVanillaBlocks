@@ -8,6 +8,7 @@ import net.xanthian.variantvanillablocks.block.ExtraVariants;
 import net.xanthian.variantvanillablocks.block.PistonHeads;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.Mixin;
+import org.objectweb.asm.Opcodes;
 
 /**
  * Creates matching variant heads and recognizes variant pistons during movement and block events.
@@ -23,7 +24,8 @@ public class PistonBlockMixin {
         return original.call(state, expected) || (expected instanceof PistonHeads.VariantHead
                 && state.isOf(Blocks.PISTON_HEAD));
     }
-    @ModifyExpressionValue(method = "move", at = @At(value = "FIELD", target = "Lnet/minecraft/block/Blocks;PISTON_HEAD:Lnet/minecraft/block/Block;"))
+    @ModifyExpressionValue(method = "move", at = @At(value = "FIELD", opcode = Opcodes.GETSTATIC,
+            target = "Lnet/minecraft/block/Blocks;PISTON_HEAD:Lnet/minecraft/block/Block;"))
     private Block variantExtension(Block original) {
         return PistonHeads.forBlock((Block)(Object)this, original);
     }

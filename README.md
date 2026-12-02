@@ -1,4 +1,7 @@
 <h1 align="center"># Variant Vanilla Blocks #</h1>
+
+Current mod version: **2.2.0**, targeting Minecraft **1.21.1**. The version follows `MAJOR.MINOR.PATCH`; this minor release adds wood variants while preserving existing block and block-entity IDs.
+
 <p align="center">
 <img src="https://media.discordapp.net/attachments/1020675523015356467/1119589055022256251/image.png">
 

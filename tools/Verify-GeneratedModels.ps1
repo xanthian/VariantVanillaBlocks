@@ -1,5 +1,5 @@
 param(
-    [string]$Jar="$PSScriptRoot/../build/libs/variantvanillablocks-2.1.jar",
+    [string]$Jar=(& "$PSScriptRoot/Get-ModJar.ps1"),
     [string]$Baseline
 )
 $ErrorActionPreference='Stop'

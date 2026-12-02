@@ -1,4 +1,4 @@
-param([string]$Jar="$PSScriptRoot/../build/libs/variantvanillablocks-2.1.jar", [switch]$NoteBlocksOnly, [switch]$JukeboxesOnly)
+param([string]$Jar=(& "$PSScriptRoot/Get-ModJar.ps1"), [switch]$NoteBlocksOnly, [switch]$JukeboxesOnly)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.IO.Compression.FileSystem

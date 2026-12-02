@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:acacia_chest"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_chest"
+      },
+      {
+        "item": "variantvanillablocks:birch_chest"
+      },
+      {
+        "item": "variantvanillablocks:cherry_chest"
+      },
+      {
+        "item": "variantvanillablocks:crimson_chest"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_chest"
+      },
+      {
+        "item": "variantvanillablocks:jungle_chest"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_chest"
+      },
+      {
+        "item": "variantvanillablocks:oak_chest"
+      },
+      {
+        "item": "variantvanillablocks:spruce_chest"
+      },
+      {
+        "item": "variantvanillablocks:warped_chest"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:chest"
+  }
+}

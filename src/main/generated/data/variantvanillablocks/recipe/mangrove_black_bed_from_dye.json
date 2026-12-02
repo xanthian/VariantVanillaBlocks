@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "mangrove_bed",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:mangrove_white_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_orange_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_light_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_light_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_cyan_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_brown_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_green_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_red_bed"
+      }
+    ],
+    {
+      "item": "minecraft:black_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:mangrove_black_bed"
+  }
+}

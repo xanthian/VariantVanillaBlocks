@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "acacia_bed",
+  "key": {
+    "P": {
+      "item": "minecraft:acacia_planks"
+    },
+    "W": {
+      "item": "minecraft:light_gray_wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:acacia_light_gray_bed"
+  }
+}

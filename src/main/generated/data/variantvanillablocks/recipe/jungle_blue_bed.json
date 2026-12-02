@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "jungle_bed",
+  "key": {
+    "P": {
+      "item": "minecraft:jungle_planks"
+    },
+    "W": {
+      "item": "minecraft:blue_wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:jungle_blue_bed"
+  }
+}

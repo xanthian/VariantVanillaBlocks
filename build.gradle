@@ -1,14 +1,10 @@
 plugins {
-    id 'fabric-loom' version '1.6-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.6'
     id 'maven-publish'
 }
 
 version = project.mod_version
 group = project.maven_group
-
-repositories {
-    maven { url "https://jitpack.io" }
-}
 
 loom {
     accessWidenerPath = file("src/main/resources/variantvanillablocks.accesswidener")
@@ -28,6 +24,7 @@ loom {
 sourceSets {
     main {
         resources {
+            exclude '.cache/**'
             srcDirs += [
                     'src/main/generated'
             ]
@@ -50,19 +47,24 @@ base {
     archivesName = project.archives_base_name
 }
 
+def resourceVersion = project.version.toString()
 processResources {
-    inputs.property "version", project.version
+    inputs.property "version", resourceVersion
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand "version": resourceVersion
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 21
+    it.options.compilerArgs.add('-Xlint:deprecation')
 }
 
 java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
     // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
     // if it is present.
     // If you remove this line, sources will not be generated.
@@ -72,9 +74,21 @@ java {
     targetCompatibility = JavaVersion.VERSION_21
 }
 
+tasks.withType(JavaExec).configureEach {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.named('updateDaemonJvm') {
+    // Use an installed JDK; CI installs both required versions explicitly.
+    toolchainPlatforms = []
+}
+
+def archiveLicenseName = "LICENSE_${base.archivesName.get()}".toString()
 jar {
     from("LICENSE") {
-        rename { "${it}_${base.archivesName.get()}" }
+        rename { archiveLicenseName }
     }
 }
 
@@ -86,5 +100,33 @@ publishing {
     }
 
     repositories {
+    }
+}
+
+// Isolated runtime tests; these classes and metadata are excluded from the shipped jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+loom {
+    mods {
+        variantvanillablocks { sourceSet sourceSets.main }
+        vvb_gametest { sourceSet sourceSets.gametest }
+    }
+    runs {
+        gametest {
+            server()
+            source sourceSets.gametest
+            vmArg '-Dfabric-api.gametest'
+            runDir 'build/gametest'
+        }
+        clientMixinCheck {
+            client()
+            source sourceSets.gametest
+            vmArg '-Dvariantvanillablocks.checkClientMixins=true'
+            runDir 'build/client-mixin-check'
+        }
     }
 }

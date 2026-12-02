@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "cherry_bed",
+  "key": {
+    "P": {
+      "item": "minecraft:cherry_planks"
+    },
+    "W": {
+      "item": "minecraft:orange_wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:cherry_orange_bed"
+  }
+}

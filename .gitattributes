@@ -1,0 +1,2 @@
+# Preserve the generated Windows wrapper's CRLF endings in whitespace checks.
+gradlew.bat text eol=crlf whitespace=cr-at-eol

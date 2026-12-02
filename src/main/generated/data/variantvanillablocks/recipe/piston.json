@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:acacia_piston"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_piston"
+      },
+      {
+        "item": "variantvanillablocks:birch_piston"
+      },
+      {
+        "item": "variantvanillablocks:cherry_piston"
+      },
+      {
+        "item": "variantvanillablocks:crimson_piston"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_piston"
+      },
+      {
+        "item": "variantvanillablocks:jungle_piston"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_piston"
+      },
+      {
+        "item": "variantvanillablocks:spruce_piston"
+      },
+      {
+        "item": "variantvanillablocks:warped_piston"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:piston"
+  }
+}

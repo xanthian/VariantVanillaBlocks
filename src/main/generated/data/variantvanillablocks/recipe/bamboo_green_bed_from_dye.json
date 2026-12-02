@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "bamboo_bed",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:bamboo_white_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_orange_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_light_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_light_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_cyan_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_brown_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_red_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_black_bed"
+      }
+    ],
+    {
+      "item": "minecraft:green_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:bamboo_green_bed"
+  }
+}

@@ -1,155 +1,60 @@
 package net.xanthian.variantvanillablocks.datagen;
 
+import java.util.concurrent.CompletableFuture;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
-import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.registry.tag.TagKey;
-import net.minecraft.util.Identifier;
-import net.xanthian.variantvanillablocks.block.*;
-
-import java.util.concurrent.CompletableFuture;
-
-import static net.xanthian.variantvanillablocks.utils.ModItemTags.*;
+import net.minecraft.util.DyeColor;
+import net.xanthian.variantvanillablocks.block.Beds;
+import net.xanthian.variantvanillablocks.block.BlockFamily;
+import net.xanthian.variantvanillablocks.block.ExtraVariants;
+import net.xanthian.variantvanillablocks.Initialise;
 
 public class ItemTagGenerator extends FabricTagProvider.ItemTagProvider {
-    private static final TagKey<Item> C_BOOKSHELF = TagKey.of(Registries.ITEM.getKey(), Identifier.of("c:bookshelves"));
-    private static final TagKey<Item> C_CHESTS = TagKey.of(Registries.ITEM.getKey(), Identifier.of("c:chests"));
-    private static final TagKey<Item> C_JOB_SITE = TagKey.of(Registries.ITEM.getKey(), Identifier.of("c:villager_job_sites"));
-    private static final TagKey<Item> C_WORKBENCH = TagKey.of(Registries.ITEM.getKey(), Identifier.of("c:workbench"));
-    private static final TagKey<Item> C_WOODEN_BARRELS = TagKey.of(Registries.ITEM.getKey(), Identifier.of("c:wooden_barrels"));
-    private static final TagKey<Item> C_WOODEN_CHESTS = TagKey.of(Registries.ITEM.getKey(), Identifier.of("c:wooden_chests"));
-
-    public ItemTagGenerator(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
-        super(output, registriesFuture);
+    public ItemTagGenerator(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registries) {
+        super(output, registries);
     }
 
     @Override
-    protected void configure(RegistryWrapper.WrapperLookup arg) {
-
-        for (Block barrel : Barrels.MOD_BARRELS.values()) {
-            getOrCreateTagBuilder(BARRELS)
-                    .add(barrel.asItem());
+    protected void configure(RegistryWrapper.WrapperLookup registries) {
+        for (String wood : ExtraVariants.WOODS) {
+            for (DyeColor color : DyeColor.values()) {
+                Item bed = Beds.forWood(wood, color).asItem();
+                getOrCreateTagBuilder(Beds.ITEM_TAG).add(bed);
+                getOrCreateTagBuilder(Beds.woodTag(wood)).add(bed);
+                if (!wood.equals("oak")) getOrCreateTagBuilder(ItemTags.BEDS).add(bed);
+            }
         }
-
-        for (Block beehive : Beehives.MOD_BEEHIVES.values()) {
-            getOrCreateTagBuilder(BEEHIVES)
-                    .add(beehive.asItem());
+        for (BlockFamily family : BlockFamily.values()) {
+            getOrCreateTagBuilder(family.itemTag).add(family.vanilla.asItem());
+            family.variants().forEach((id, block) -> {
+                getOrCreateTagBuilder(family.itemTag).add(block.asItem());
+            });
         }
-
-        for (Block bookshelf : Bookshelves.MOD_BOOKSHELVES.values()) {
-            getOrCreateTagBuilder(BOOKSHELVES)
-                    .add(bookshelf.asItem());
-        }
-
-        for (Block cartTable : CartographyTables.MOD_CARTOGRAPHY_TABLES.values()) {
-            getOrCreateTagBuilder(CARTOGRAPHY_TABLES)
-                    .add(cartTable.asItem());
-        }
-
-        for (Block chest : Chests.MOD_CHESTS.values()) {
-            getOrCreateTagBuilder(CHESTS)
-                    .add(chest.asItem());
-        }
-
-        for (Block cBookshelf : ChiseledBookshelves.MOD_CHISELED_BOOKSHELVES.values()) {
-            getOrCreateTagBuilder(CHISELED_BOOKSHELVES)
-                    .add(cBookshelf.asItem());
-        }
-
-        for (Block composter : Composters.MOD_COMPOSTERS.values()) {
-            getOrCreateTagBuilder(COMPOSTERS)
-                    .add(composter.asItem());
-        }
-
-        for (Block craftTable : CraftingTables.MOD_CRAFTING_TABLES.values()) {
-            getOrCreateTagBuilder(CRAFTING_TABLES)
-                    .add(craftTable.asItem());
-        }
-
-        for (Block fletchTable : FletchingTables.MOD_FLETCHING_TABLES.values()) {
-            getOrCreateTagBuilder(FLETCHING_TABLES)
-                    .add(fletchTable.asItem());
-        }
-
-        for (Block grindstone : Grindstones.MOD_GRINDSTONES.values()) {
-            getOrCreateTagBuilder(GRINDSTONES)
-                    .add(grindstone.asItem());
-        }
-
-        for (Block lectern : Lecterns.MOD_LECTERNS.values()) {
-            getOrCreateTagBuilder(LECTERNS)
-                    .add(lectern.asItem());
-        }
-
-        for (Block smithTable : SmithingTables.MOD_SMITHING_TABLES.values()) {
-            getOrCreateTagBuilder(SMITHING_TABLES)
-                    .add(smithTable.asItem());
-        }
-
-        for (Block smoker : Smokers.MOD_SMOKERS.values()) {
-            getOrCreateTagBuilder(SMOKERS)
-                    .add(smoker.asItem());
-        }
-
-        getOrCreateTagBuilder(ItemTags.NON_FLAMMABLE_WOOD)
-                .add(Barrels.CRIMSON_BARREL.asItem())
-                .add(Barrels.WARPED_BARREL.asItem())
-                .add(Beehives.CRIMSON_BEEHIVE.asItem())
-                .add(Beehives.WARPED_BEEHIVE.asItem())
-                .add(Bookshelves.CRIMSON_BOOKSHELF.asItem())
-                .add(Bookshelves.WARPED_BOOKSHELF.asItem())
-                .add(CartographyTables.CRIMSON_CARTOGRAPHY_TABLE.asItem())
-                .add(CartographyTables.WARPED_CARTOGRAPHY_TABLE.asItem())
-                .add(Chests.CRIMSON_CHEST.asItem())
-                .add(Chests.WARPED_CHEST.asItem())
-                .add(ChiseledBookshelves.CRIMSON_CHISELED_BOOKSHELF.asItem())
-                .add(ChiseledBookshelves.WARPED_CHISELED_BOOKSHELF.asItem())
-                .add(Composters.CRIMSON_COMPOSTER.asItem())
-                .add(Composters.WARPED_COMPOSTER.asItem())
-                .add(CraftingTables.CRIMSON_CRAFTING_TABLE.asItem())
-                .add(CraftingTables.WARPED_CRAFTING_TABLE.asItem())
-                .add(FletchingTables.CRIMSON_FLETCHING_TABLE.asItem())
-                .add(FletchingTables.WARPED_FLETCHING_TABLE.asItem())
-                .add(Lecterns.CRIMSON_LECTERN.asItem())
-                .add(Lecterns.WARPED_LECTERN.asItem())
-                .add(SmithingTables.CRIMSON_SMITHING_TABLE.asItem())
-                .add(SmithingTables.WARPED_SMITHING_TABLE.asItem())
-                .add(Smokers.CRIMSON_SMOKER.asItem())
-                .add(Smokers.WARPED_SMOKER.asItem());
-
-
-        getOrCreateTagBuilder(C_JOB_SITE)
-                .addTag(BARRELS)
-                .addTag(CARTOGRAPHY_TABLES)
-                .addTag(COMPOSTERS)
-                .addTag(FLETCHING_TABLES)
-                .addTag(GRINDSTONES)
-                .addTag(LECTERNS)
-                .addTag(SMITHING_TABLES)
-                .addTag(SMOKERS);
-
-        getOrCreateTagBuilder(C_WORKBENCH)
-                .addTag(CRAFTING_TABLES);
-
-        getOrCreateTagBuilder(C_BOOKSHELF)
-                .addTag(BOOKSHELVES);
-
-        getOrCreateTagBuilder(C_WOODEN_BARRELS)
-                .addTag(BARRELS);
-
-        getOrCreateTagBuilder(C_CHESTS)
-                .addTag(CHESTS);
-
-        getOrCreateTagBuilder(C_WOODEN_CHESTS)
-                .addTag(CHESTS);
-
-        getOrCreateTagBuilder(BAMBOO_LOGS)
-                .add(Items.BAMBOO_BLOCK)
-                .add(Items.STRIPPED_BAMBOO_BLOCK);
+        include(ConventionalItemTags.VILLAGER_JOB_SITES, BlockFamily.BARRELS, BlockFamily.CARTOGRAPHY_TABLES,
+                BlockFamily.COMPOSTERS, BlockFamily.FLETCHING_TABLES, BlockFamily.GRINDSTONES,
+                BlockFamily.LECTERNS, BlockFamily.LOOMS, BlockFamily.SMITHING_TABLES, BlockFamily.SMOKERS);
+        include(ConventionalItemTags.PLAYER_WORKSTATIONS_CRAFTING_TABLES, BlockFamily.CRAFTING_TABLES);
+        include(ConventionalItemTags.BOOKSHELVES, BlockFamily.BOOKSHELVES);
+        include(ConventionalItemTags.WOODEN_BARRELS, BlockFamily.BARRELS);
+        include(ConventionalItemTags.BARRELS, BlockFamily.BARRELS);
+        include(ConventionalItemTags.CHESTS, BlockFamily.CHESTS);
+        include(ConventionalItemTags.WOODEN_CHESTS, BlockFamily.CHESTS);
+        getOrCreateTagBuilder(ExtraVariants.BAMBOO_LOGS).add(Items.BAMBOO_BLOCK).add(Items.STRIPPED_BAMBOO_BLOCK);
+        Registries.ITEM.stream()
+                .filter(item -> Registries.ITEM.getId(item).getNamespace().equals(Initialise.MOD_ID))
+                .filter(item -> ExtraVariants.isNetherWood(Registries.ITEM.getId(item)))
+                .forEach(item -> getOrCreateTagBuilder(ItemTags.NON_FLAMMABLE_WOOD).add(item));
     }
+
+    private void include(TagKey<Item> target, BlockFamily... families) {
+        for (BlockFamily family : families) getOrCreateTagBuilder(target).addTag(family.itemTag);
+    }
+
 }

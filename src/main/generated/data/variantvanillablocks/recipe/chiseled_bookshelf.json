@@ -2,9 +2,38 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    {
-      "tag": "variantvanillablocks:chiseled_bookshelves"
-    }
+    [
+      {
+        "item": "variantvanillablocks:acacia_chiseled_bookshelf"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_chiseled_bookshelf"
+      },
+      {
+        "item": "variantvanillablocks:birch_chiseled_bookshelf"
+      },
+      {
+        "item": "variantvanillablocks:cherry_chiseled_bookshelf"
+      },
+      {
+        "item": "variantvanillablocks:crimson_chiseled_bookshelf"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_chiseled_bookshelf"
+      },
+      {
+        "item": "variantvanillablocks:jungle_chiseled_bookshelf"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_chiseled_bookshelf"
+      },
+      {
+        "item": "variantvanillablocks:spruce_chiseled_bookshelf"
+      },
+      {
+        "item": "variantvanillablocks:warped_chiseled_bookshelf"
+      }
+    ]
   ],
   "result": {
     "count": 1,

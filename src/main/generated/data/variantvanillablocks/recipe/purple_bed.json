@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:spruce_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_purple_bed"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:purple_bed"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:sticky_piston",
+    "variantvanillablocks:acacia_sticky_piston",
+    "variantvanillablocks:bamboo_sticky_piston",
+    "variantvanillablocks:birch_sticky_piston",
+    "variantvanillablocks:cherry_sticky_piston",
+    "variantvanillablocks:crimson_sticky_piston",
+    "variantvanillablocks:dark_oak_sticky_piston",
+    "variantvanillablocks:jungle_sticky_piston",
+    "variantvanillablocks:mangrove_sticky_piston",
+    "variantvanillablocks:spruce_sticky_piston",
+    "variantvanillablocks:warped_sticky_piston"
+  ]
+}

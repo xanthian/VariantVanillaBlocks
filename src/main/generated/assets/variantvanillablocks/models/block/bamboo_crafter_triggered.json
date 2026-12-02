@@ -1,0 +1,9 @@
+{
+  "parent": "variantvanillablocks:block/bamboo_crafter",
+  "textures": {
+    "east": "variantvanillablocks:block/bamboo_crafter_east_triggered",
+    "south": "variantvanillablocks:block/bamboo_crafter_south_triggered",
+    "top": "variantvanillablocks:block/bamboo_crafter_top_triggered",
+    "west": "variantvanillablocks:block/bamboo_crafter_west_triggered"
+  }
+}

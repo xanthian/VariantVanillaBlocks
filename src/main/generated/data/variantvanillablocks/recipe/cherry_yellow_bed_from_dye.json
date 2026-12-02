@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "cherry_bed",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:cherry_white_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_orange_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_light_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_light_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_cyan_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_brown_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_green_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_red_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_black_bed"
+      }
+    ],
+    {
+      "item": "minecraft:yellow_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:cherry_yellow_bed"
+  }
+}

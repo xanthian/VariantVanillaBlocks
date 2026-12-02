@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "warped_bed",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:warped_white_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_orange_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_light_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_cyan_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_brown_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_green_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_red_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_black_bed"
+      }
+    ],
+    {
+      "item": "minecraft:light_gray_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:warped_light_gray_bed"
+  }
+}

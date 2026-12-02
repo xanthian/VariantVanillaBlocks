@@ -1,0 +1,8 @@
+{
+  "parent": "variantvanillablocks:block/cherry_piston_extended",
+  "textures": {
+    "bottom": "variantvanillablocks:block/cherry_piston_bottom",
+    "inside": "variantvanillablocks:block/cherry_piston_inner",
+    "side": "variantvanillablocks:block/cherry_piston_side"
+  }
+}

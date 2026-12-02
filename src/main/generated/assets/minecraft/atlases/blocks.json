@@ -1,0 +1,59 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/acacia_chest",
+      "sprite": "variantvanillablocks:chest/acacia_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/bamboo_chest",
+      "sprite": "variantvanillablocks:chest/bamboo_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/birch_chest",
+      "sprite": "variantvanillablocks:chest/birch_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/cherry_chest",
+      "sprite": "variantvanillablocks:chest/cherry_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/crimson_chest",
+      "sprite": "variantvanillablocks:chest/crimson_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/dark_oak_chest",
+      "sprite": "variantvanillablocks:chest/dark_oak_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/jungle_chest",
+      "sprite": "variantvanillablocks:chest/jungle_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/mangrove_chest",
+      "sprite": "variantvanillablocks:chest/mangrove_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/oak_chest",
+      "sprite": "variantvanillablocks:chest/oak_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/spruce_chest",
+      "sprite": "variantvanillablocks:chest/spruce_chest"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "variantvanillablocks:entity/chest/warped_chest",
+      "sprite": "variantvanillablocks:chest/warped_chest"
+    }
+  ]
+}

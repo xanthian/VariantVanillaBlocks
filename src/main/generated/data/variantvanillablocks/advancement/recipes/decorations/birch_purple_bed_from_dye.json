@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bed": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#variantvanillablocks:birch_beds"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "variantvanillablocks:birch_purple_bed_from_dye"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bed"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "variantvanillablocks:birch_purple_bed_from_dye"
+    ]
+  }
+}

@@ -1,22 +1,27 @@
 package net.xanthian.variantvanillablocks.datagen;
 
+import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.minecraft.advancement.criterion.InventoryChangedCriterion;
+import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.data.server.recipe.*;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
+import net.minecraft.recipe.Ingredient;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.registry.tag.TagKey;
+import net.minecraft.util.DyeColor;
 import net.minecraft.util.Identifier;
 import net.xanthian.variantvanillablocks.block.*;
-import net.xanthian.variantvanillablocks.utils.ModItemTags;
-
-import java.util.concurrent.CompletableFuture;
+import net.xanthian.variantvanillablocks.block.ExtraVariants;
+import net.xanthian.variantvanillablocks.Initialise;
 
 public class RecipeGenerator extends FabricRecipeProvider {
     public RecipeGenerator(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
@@ -94,11 +99,11 @@ public class RecipeGenerator extends FabricRecipeProvider {
                 .offerTo(exporter, Identifier.of(FabricRecipeProvider.getRecipeName(fletchingtable)));
     }
 
-    public static void offerGrindstoneRecipe(RecipeExporter exporter, ItemConvertible grindstone, ItemConvertible plank) {
+    public static void offerGrindstoneRecipe(RecipeExporter exporter, ItemConvertible grindstone, ItemConvertible plank, ItemConvertible stoneSlab) {
         ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, grindstone)
-                .input('I', Items.STICK).input('-', Blocks.STONE_SLAB).input('#', plank)
+                .input('I', Items.STICK).input('-', stoneSlab).input('#', plank)
                 .pattern("I-I").pattern("# #")
-                .criterion(FabricRecipeProvider.hasItem(Blocks.STONE_SLAB), FabricRecipeProvider.conditionsFromItem(Blocks.STONE_SLAB))
+                .criterion(FabricRecipeProvider.hasItem(stoneSlab), FabricRecipeProvider.conditionsFromItem(stoneSlab))
                 .offerTo(exporter, Identifier.of(FabricRecipeProvider.getRecipeName(grindstone)));
     }
 
@@ -126,230 +131,124 @@ public class RecipeGenerator extends FabricRecipeProvider {
                 .offerTo(exporter);
     }
 
-    public static void offerUncraftingRecipe(RecipeExporter exporter, RecipeCategory category, TagKey<Item> input, ItemConvertible output) {
-        ShapelessRecipeJsonBuilder.create(category, output, 1)
-                .input(input)
-                .criterion("has_variant_item", InventoryChangedCriterion.Conditions.items(output))
-                .offerTo(exporter, Identifier.of(FabricRecipeProvider.getRecipeName(output)));
+    private static void offerUncraftingRecipe(RecipeExporter exporter, BlockFamily family) {
+        RecipeCategory category = switch (family) {
+            case BOOKSHELVES, CHISELED_BOOKSHELVES -> RecipeCategory.BUILDING_BLOCKS;
+            case LECTERNS, CRAFTERS, PISTONS, STICKY_PISTONS, NOTE_BLOCKS -> RecipeCategory.REDSTONE;
+            default -> RecipeCategory.DECORATIONS;
+        };
+        ShapelessRecipeJsonBuilder.create(category, family.vanilla)
+                .input(Ingredient.ofItems(family.variants().values().stream().map(Block::asItem).toArray(Item[]::new)))
+                .criterion("has_variant_item", conditionsFromTag(family.itemTag))
+                .offerTo(exporter, Identifier.of(Initialise.MOD_ID, family.path));
     }
-
     @Override
     public void generate(RecipeExporter exporter) {
-
-        // Barrels
-        RecipeGenerator.offerBarrelRecipe(exporter, Barrels.ACACIA_BARREL, Blocks.ACACIA_PLANKS, Blocks.ACACIA_SLAB);
-        RecipeGenerator.offerBarrelRecipe(exporter, Barrels.BAMBOO_BARREL, Blocks.BAMBOO_PLANKS, Blocks.BAMBOO_SLAB);
-        RecipeGenerator.offerBarrelRecipe(exporter, Barrels.BIRCH_BARREL, Blocks.BIRCH_PLANKS, Blocks.BIRCH_SLAB);
-        RecipeGenerator.offerBarrelRecipe(exporter, Barrels.CHERRY_BARREL, Blocks.CHERRY_PLANKS, Blocks.CHERRY_SLAB);
-        RecipeGenerator.offerBarrelRecipe(exporter, Barrels.CRIMSON_BARREL, Blocks.CRIMSON_PLANKS, Blocks.CRIMSON_SLAB);
-        RecipeGenerator.offerBarrelRecipe(exporter, Barrels.DARK_OAK_BARREL, Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
-        RecipeGenerator.offerBarrelRecipe(exporter, Barrels.JUNGLE_BARREL, Blocks.JUNGLE_PLANKS, Blocks.JUNGLE_SLAB);
-        RecipeGenerator.offerBarrelRecipe(exporter, Barrels.MANGROVE_BARREL, Blocks.MANGROVE_PLANKS, Blocks.MANGROVE_SLAB);
-        RecipeGenerator.offerBarrelRecipe(exporter, Barrels.OAK_BARREL, Blocks.OAK_PLANKS, Blocks.OAK_SLAB);
-        RecipeGenerator.offerBarrelRecipe(exporter, Barrels.WARPED_BARREL, Blocks.WARPED_PLANKS, Blocks.WARPED_SLAB);
-
-        // Beehives
-        RecipeGenerator.offerBeehiveRecipe(exporter, Beehives.ACACIA_BEEHIVE, Blocks.ACACIA_PLANKS);
-        RecipeGenerator.offerBeehiveRecipe(exporter, Beehives.BAMBOO_BEEHIVE, Blocks.BAMBOO_PLANKS);
-        RecipeGenerator.offerBeehiveRecipe(exporter, Beehives.BIRCH_BEEHIVE, Blocks.BIRCH_PLANKS);
-        RecipeGenerator.offerBeehiveRecipe(exporter, Beehives.CHERRY_BEEHIVE, Blocks.CHERRY_PLANKS);
-        RecipeGenerator.offerBeehiveRecipe(exporter, Beehives.CRIMSON_BEEHIVE, Blocks.CRIMSON_PLANKS);
-        RecipeGenerator.offerBeehiveRecipe(exporter, Beehives.DARK_OAK_BEEHIVE, Blocks.DARK_OAK_PLANKS);
-        RecipeGenerator.offerBeehiveRecipe(exporter, Beehives.JUNGLE_BEEHIVE, Blocks.JUNGLE_PLANKS);
-        RecipeGenerator.offerBeehiveRecipe(exporter, Beehives.MANGROVE_BEEHIVE, Blocks.MANGROVE_PLANKS);
-        RecipeGenerator.offerBeehiveRecipe(exporter, Beehives.SPRUCE_BEEHIVE, Blocks.SPRUCE_PLANKS);
-        RecipeGenerator.offerBeehiveRecipe(exporter, Beehives.WARPED_BEEHIVE, Blocks.WARPED_PLANKS);
-
-        // Bookshelves
-        offerBookshelfRecipe(exporter, Bookshelves.ACACIA_BOOKSHELF, Items.ACACIA_PLANKS);
-        offerBookshelfRecipe(exporter, Bookshelves.BAMBOO_BOOKSHELF, Items.BAMBOO_PLANKS);
-        offerBookshelfRecipe(exporter, Bookshelves.BIRCH_BOOKSHELF, Items.BIRCH_PLANKS);
-        offerBookshelfRecipe(exporter, Bookshelves.CHERRY_BOOKSHELF, Items.CHERRY_PLANKS);
-        offerBookshelfRecipe(exporter, Bookshelves.DARK_OAK_BOOKSHELF, Items.DARK_OAK_PLANKS);
-        offerBookshelfRecipe(exporter, Bookshelves.JUNGLE_BOOKSHELF, Items.JUNGLE_PLANKS);
-        offerBookshelfRecipe(exporter, Bookshelves.MANGROVE_BOOKSHELF, Items.MANGROVE_PLANKS);
-        offerBookshelfRecipe(exporter, Bookshelves.SPRUCE_BOOKSHELF, Items.SPRUCE_PLANKS);
-        offerBookshelfRecipe(exporter, Bookshelves.CRIMSON_BOOKSHELF, Items.CRIMSON_PLANKS);
-        offerBookshelfRecipe(exporter, Bookshelves.WARPED_BOOKSHELF, Items.WARPED_PLANKS);
-
-        // Cartography Tables
-        RecipeGenerator.offerCartographyTableRecipe(exporter, CartographyTables.ACACIA_CARTOGRAPHY_TABLE, Blocks.ACACIA_PLANKS);
-        RecipeGenerator.offerCartographyTableRecipe(exporter, CartographyTables.BAMBOO_CARTOGRAPHY_TABLE, Blocks.BAMBOO_PLANKS);
-        RecipeGenerator.offerCartographyTableRecipe(exporter, CartographyTables.BIRCH_CARTOGRAPHY_TABLE, Blocks.BIRCH_PLANKS);
-        RecipeGenerator.offerCartographyTableRecipe(exporter, CartographyTables.CHERRY_CARTOGRAPHY_TABLE, Blocks.CHERRY_PLANKS);
-        RecipeGenerator.offerCartographyTableRecipe(exporter, CartographyTables.CRIMSON_CARTOGRAPHY_TABLE, Blocks.CRIMSON_PLANKS);
-        RecipeGenerator.offerCartographyTableRecipe(exporter, CartographyTables.JUNGLE_CARTOGRAPHY_TABLE, Blocks.JUNGLE_PLANKS);
-        RecipeGenerator.offerCartographyTableRecipe(exporter, CartographyTables.MANGROVE_CARTOGRAPHY_TABLE, Blocks.MANGROVE_PLANKS);
-        RecipeGenerator.offerCartographyTableRecipe(exporter, CartographyTables.OAK_CARTOGRAPHY_TABLE, Blocks.OAK_PLANKS);
-        RecipeGenerator.offerCartographyTableRecipe(exporter, CartographyTables.SPRUCE_CARTOGRAPHY_TABLE, Blocks.SPRUCE_PLANKS);
-        RecipeGenerator.offerCartographyTableRecipe(exporter, CartographyTables.WARPED_CARTOGRAPHY_TABLE, Blocks.WARPED_PLANKS);
-
-        // Chests + Chest Boats
-        offerChestRecipe(exporter, Chests.ACACIA_CHEST, Items.ACACIA_PLANKS);
-        offerChestRecipe(exporter, Chests.BAMBOO_CHEST, Items.BAMBOO_PLANKS);
-        offerChestRecipe(exporter, Chests.BIRCH_CHEST, Items.BIRCH_PLANKS);
-        offerChestRecipe(exporter, Chests.CHERRY_CHEST, Items.CHERRY_PLANKS);
-        offerChestRecipe(exporter, Chests.CRIMSON_CHEST, Items.CRIMSON_PLANKS);
-        offerChestRecipe(exporter, Chests.DARK_OAK_CHEST, Items.DARK_OAK_PLANKS);
-        offerChestRecipe(exporter, Chests.JUNGLE_CHEST, Items.JUNGLE_PLANKS);
-        offerChestRecipe(exporter, Chests.MANGROVE_CHEST, Items.MANGROVE_PLANKS);
-        offerChestRecipe(exporter, Chests.OAK_CHEST, Items.OAK_PLANKS);
-        offerChestRecipe(exporter, Chests.SPRUCE_CHEST, Items.SPRUCE_PLANKS);
-        offerChestRecipe(exporter, Chests.WARPED_CHEST, Items.WARPED_PLANKS);
-
-        offerCustomChestBoatRecipe(exporter, Items.ACACIA_CHEST_BOAT, Items.ACACIA_BOAT, ModItemTags.CHESTS);
-        offerCustomChestBoatRecipe(exporter, Items.BAMBOO_CHEST_RAFT, Items.BAMBOO_RAFT, ModItemTags.CHESTS);
-        offerCustomChestBoatRecipe(exporter, Items.BIRCH_CHEST_BOAT, Items.BIRCH_BOAT, ModItemTags.CHESTS);
-        offerCustomChestBoatRecipe(exporter, Items.CHERRY_CHEST_BOAT, Items.CHERRY_BOAT, ModItemTags.CHESTS);
-        offerCustomChestBoatRecipe(exporter, Items.DARK_OAK_CHEST_BOAT, Items.DARK_OAK_BOAT, ModItemTags.CHESTS);
-        offerCustomChestBoatRecipe(exporter, Items.JUNGLE_CHEST_BOAT, Items.JUNGLE_BOAT, ModItemTags.CHESTS);
-        offerCustomChestBoatRecipe(exporter, Items.MANGROVE_CHEST_BOAT, Items.MANGROVE_BOAT, ModItemTags.CHESTS);
-        offerCustomChestBoatRecipe(exporter, Items.OAK_CHEST_BOAT, Items.OAK_BOAT, ModItemTags.CHESTS);
-        offerCustomChestBoatRecipe(exporter, Items.SPRUCE_CHEST_BOAT, Items.SPRUCE_BOAT, ModItemTags.CHESTS);
-
-        // Chiseled Bookshelf
-        RecipeGenerator.offerChiseledBookshelfRecipe(exporter, ChiseledBookshelves.ACACIA_CHISELED_BOOKSHELF, Blocks.ACACIA_PLANKS, Blocks.ACACIA_SLAB);
-        RecipeGenerator.offerChiseledBookshelfRecipe(exporter, ChiseledBookshelves.BAMBOO_CHISELED_BOOKSHELF, Blocks.BAMBOO_PLANKS, Blocks.BAMBOO_SLAB);
-        RecipeGenerator.offerChiseledBookshelfRecipe(exporter, ChiseledBookshelves.BIRCH_CHISELED_BOOKSHELF, Blocks.BIRCH_PLANKS, Blocks.BIRCH_SLAB);
-        RecipeGenerator.offerChiseledBookshelfRecipe(exporter, ChiseledBookshelves.CHERRY_CHISELED_BOOKSHELF, Blocks.CHERRY_PLANKS, Blocks.CHERRY_SLAB);
-        RecipeGenerator.offerChiseledBookshelfRecipe(exporter, ChiseledBookshelves.CRIMSON_CHISELED_BOOKSHELF, Blocks.CRIMSON_PLANKS, Blocks.CRIMSON_SLAB);
-        RecipeGenerator.offerChiseledBookshelfRecipe(exporter, ChiseledBookshelves.DARK_OAK_CHISELED_BOOKSHELF, Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
-        RecipeGenerator.offerChiseledBookshelfRecipe(exporter, ChiseledBookshelves.JUNGLE_CHISELED_BOOKSHELF, Blocks.JUNGLE_PLANKS, Blocks.JUNGLE_SLAB);
-        RecipeGenerator.offerChiseledBookshelfRecipe(exporter, ChiseledBookshelves.MANGROVE_CHISELED_BOOKSHELF, Blocks.MANGROVE_PLANKS, Blocks.MANGROVE_SLAB);
-        RecipeGenerator.offerChiseledBookshelfRecipe(exporter, ChiseledBookshelves.SPRUCE_CHISELED_BOOKSHELF, Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB);
-        RecipeGenerator.offerChiseledBookshelfRecipe(exporter, ChiseledBookshelves.WARPED_CHISELED_BOOKSHELF, Blocks.WARPED_PLANKS, Blocks.WARPED_SLAB);
-
-        // Composter
-        RecipeGenerator.offerComposterRecipe(exporter, Composters.ACACIA_COMPOSTER, Blocks.ACACIA_SLAB);
-        RecipeGenerator.offerComposterRecipe(exporter, Composters.BAMBOO_COMPOSTER, Blocks.BAMBOO_SLAB);
-        RecipeGenerator.offerComposterRecipe(exporter, Composters.BIRCH_COMPOSTER, Blocks.BIRCH_SLAB);
-        RecipeGenerator.offerComposterRecipe(exporter, Composters.CHERRY_COMPOSTER, Blocks.CHERRY_SLAB);
-        RecipeGenerator.offerComposterRecipe(exporter, Composters.CRIMSON_COMPOSTER, Blocks.CRIMSON_SLAB);
-        RecipeGenerator.offerComposterRecipe(exporter, Composters.DARK_OAK_COMPOSTER, Blocks.DARK_OAK_SLAB);
-        RecipeGenerator.offerComposterRecipe(exporter, Composters.JUNGLE_COMPOSTER, Blocks.JUNGLE_SLAB);
-        RecipeGenerator.offerComposterRecipe(exporter, Composters.MANGROVE_COMPOSTER, Blocks.MANGROVE_SLAB);
-        RecipeGenerator.offerComposterRecipe(exporter, Composters.OAK_COMPOSTER, Blocks.OAK_SLAB);
-        RecipeGenerator.offerComposterRecipe(exporter, Composters.WARPED_COMPOSTER, Blocks.WARPED_SLAB);
-
-        // Crafting Table
-        offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, CraftingTables.ACACIA_CRAFTING_TABLE, Items.ACACIA_PLANKS);
-        offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, CraftingTables.BAMBOO_CRAFTING_TABLE, Items.BAMBOO_PLANKS);
-        offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, CraftingTables.BIRCH_CRAFTING_TABLE, Items.BIRCH_PLANKS);
-        offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, CraftingTables.CHERRY_CRAFTING_TABLE, Items.CHERRY_PLANKS);
-        offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, CraftingTables.CRIMSON_CRAFTING_TABLE, Items.CRIMSON_PLANKS);
-        offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, CraftingTables.DARK_OAK_CRAFTING_TABLE, Items.DARK_OAK_PLANKS);
-        offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, CraftingTables.JUNGLE_CRAFTING_TABLE, Items.JUNGLE_PLANKS);
-        offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, CraftingTables.MANGROVE_CRAFTING_TABLE, Items.MANGROVE_PLANKS);
-        offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, CraftingTables.SPRUCE_CRAFTING_TABLE, Items.SPRUCE_PLANKS);
-        offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, CraftingTables.WARPED_CRAFTING_TABLE, Items.WARPED_PLANKS);
-
-        // Fletching Table
-        RecipeGenerator.offerFletchingTableRecipe(exporter, FletchingTables.ACACIA_FLETCHING_TABLE, Blocks.ACACIA_PLANKS);
-        RecipeGenerator.offerFletchingTableRecipe(exporter, FletchingTables.BAMBOO_FLETCHING_TABLE, Blocks.BAMBOO_PLANKS);
-        RecipeGenerator.offerFletchingTableRecipe(exporter, FletchingTables.CHERRY_FLETCHING_TABLE, Blocks.CHERRY_PLANKS);
-        RecipeGenerator.offerFletchingTableRecipe(exporter, FletchingTables.CRIMSON_FLETCHING_TABLE, Blocks.CRIMSON_PLANKS);
-        RecipeGenerator.offerFletchingTableRecipe(exporter, FletchingTables.DARK_OAK_FLETCHING_TABLE, Blocks.DARK_OAK_PLANKS);
-        RecipeGenerator.offerFletchingTableRecipe(exporter, FletchingTables.JUNGLE_FLETCHING_TABLE, Blocks.JUNGLE_PLANKS);
-        RecipeGenerator.offerFletchingTableRecipe(exporter, FletchingTables.MANGROVE_FLETCHING_TABLE, Blocks.MANGROVE_PLANKS);
-        RecipeGenerator.offerFletchingTableRecipe(exporter, FletchingTables.OAK_FLETCHING_TABLE, Blocks.OAK_PLANKS);
-        RecipeGenerator.offerFletchingTableRecipe(exporter, FletchingTables.SPRUCE_FLETCHING_TABLE, Blocks.SPRUCE_PLANKS);
-        RecipeGenerator.offerFletchingTableRecipe(exporter, FletchingTables.WARPED_FLETCHING_TABLE, Blocks.WARPED_PLANKS);
-
-        // Grindstones
-        RecipeGenerator.offerGrindstoneRecipe(exporter, Grindstones.ACACIA_GRINDSTONE, Blocks.ACACIA_PLANKS);
-        RecipeGenerator.offerGrindstoneRecipe(exporter, Grindstones.BAMBOO_GRINDSTONE, Blocks.BAMBOO_PLANKS);
-        RecipeGenerator.offerGrindstoneRecipe(exporter, Grindstones.BIRCH_GRINDSTONE, Blocks.BIRCH_PLANKS);
-        RecipeGenerator.offerGrindstoneRecipe(exporter, Grindstones.CHERRY_GRINDSTONE, Blocks.CHERRY_PLANKS);
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, Grindstones.CRIMSON_GRINDSTONE)
-                .input('I', Items.STICK)
-                .input('-', Blocks.BLACKSTONE_SLAB)
-                .input('#', Blocks.CRIMSON_PLANKS)
-                .pattern("I-I")
-                .pattern("# #")
-                .criterion(FabricRecipeProvider.hasItem(Blocks.BLACKSTONE_SLAB), FabricRecipeProvider.conditionsFromItem(Blocks.BLACKSTONE_SLAB))
-                .offerTo(exporter, Identifier.of(FabricRecipeProvider.getRecipeName(Grindstones.CRIMSON_GRINDSTONE)));
-        RecipeGenerator.offerGrindstoneRecipe(exporter, Grindstones.JUNGLE_GRINDSTONE, Blocks.JUNGLE_PLANKS);
-        RecipeGenerator.offerGrindstoneRecipe(exporter, Grindstones.MANGROVE_GRINDSTONE, Blocks.MANGROVE_PLANKS);
-        RecipeGenerator.offerGrindstoneRecipe(exporter, Grindstones.OAK_GRINDSTONE, Blocks.OAK_PLANKS);
-        RecipeGenerator.offerGrindstoneRecipe(exporter, Grindstones.SPRUCE_GRINDSTONE, Blocks.SPRUCE_PLANKS);
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, Grindstones.WARPED_GRINDSTONE)
-                .input('I', Items.STICK)
-                .input('-', Blocks.BLACKSTONE_SLAB)
-                .input('#', Blocks.WARPED_PLANKS)
-                .pattern("I-I")
-                .pattern("# #")
-                .criterion(FabricRecipeProvider.hasItem(Blocks.BLACKSTONE_SLAB), FabricRecipeProvider.conditionsFromItem(Blocks.BLACKSTONE_SLAB))
-                .offerTo(exporter, Identifier.of(FabricRecipeProvider.getRecipeName(Grindstones.WARPED_GRINDSTONE)));
-
-        // Lecterns
-        RecipeGenerator.offerLecternRecipe(exporter, Lecterns.ACACIA_LECTERN, Blocks.ACACIA_SLAB, Bookshelves.ACACIA_BOOKSHELF);
-        RecipeGenerator.offerLecternRecipe(exporter, Lecterns.BAMBOO_LECTERN, Blocks.BAMBOO_SLAB, Bookshelves.BAMBOO_BOOKSHELF);
-        RecipeGenerator.offerLecternRecipe(exporter, Lecterns.BIRCH_LECTERN, Blocks.BIRCH_SLAB, Bookshelves.BIRCH_BOOKSHELF);
-        RecipeGenerator.offerLecternRecipe(exporter, Lecterns.CHERRY_LECTERN, Blocks.CHERRY_SLAB, Bookshelves.CHERRY_BOOKSHELF);
-        RecipeGenerator.offerLecternRecipe(exporter, Lecterns.CRIMSON_LECTERN, Blocks.CRIMSON_SLAB, Bookshelves.CRIMSON_BOOKSHELF);
-        RecipeGenerator.offerLecternRecipe(exporter, Lecterns.DARK_OAK_LECTERN, Blocks.DARK_OAK_SLAB, Bookshelves.DARK_OAK_BOOKSHELF);
-        RecipeGenerator.offerLecternRecipe(exporter, Lecterns.JUNGLE_LECTERN, Blocks.JUNGLE_SLAB, Bookshelves.JUNGLE_BOOKSHELF);
-        RecipeGenerator.offerLecternRecipe(exporter, Lecterns.MANGROVE_LECTERN, Blocks.MANGROVE_SLAB, Bookshelves.MANGROVE_BOOKSHELF);
-        RecipeGenerator.offerLecternRecipe(exporter, Lecterns.SPRUCE_LECTERN, Blocks.SPRUCE_SLAB, Bookshelves.SPRUCE_BOOKSHELF);
-        RecipeGenerator.offerLecternRecipe(exporter, Lecterns.WARPED_LECTERN, Blocks.WARPED_SLAB, Bookshelves.WARPED_BOOKSHELF);
-
-        // Smithing Table
-        RecipeGenerator.offerSmithingTableRecipe(exporter, SmithingTables.ACACIA_SMITHING_TABLE, Blocks.ACACIA_PLANKS);
-        RecipeGenerator.offerSmithingTableRecipe(exporter, SmithingTables.BAMBOO_SMITHING_TABLE, Blocks.BAMBOO_PLANKS);
-        RecipeGenerator.offerSmithingTableRecipe(exporter, SmithingTables.BIRCH_SMITHING_TABLE, Blocks.BIRCH_PLANKS);
-        RecipeGenerator.offerSmithingTableRecipe(exporter, SmithingTables.CHERRY_SMITHING_TABLE, Blocks.CHERRY_PLANKS);
-        RecipeGenerator.offerSmithingTableRecipe(exporter, SmithingTables.CRIMSON_SMITHING_TABLE, Blocks.CRIMSON_PLANKS);
-        RecipeGenerator.offerSmithingTableRecipe(exporter, SmithingTables.DARK_OAK_SMITHING_TABLE, Blocks.DARK_OAK_PLANKS);
-        RecipeGenerator.offerSmithingTableRecipe(exporter, SmithingTables.JUNGLE_SMITHING_TABLE, Blocks.JUNGLE_PLANKS);
-        RecipeGenerator.offerSmithingTableRecipe(exporter, SmithingTables.OAK_SMITHING_TABLE, Blocks.OAK_PLANKS);
-        RecipeGenerator.offerSmithingTableRecipe(exporter, SmithingTables.SPRUCE_SMITHING_TABLE, Blocks.SPRUCE_PLANKS);
-        RecipeGenerator.offerSmithingTableRecipe(exporter, SmithingTables.WARPED_SMITHING_TABLE, Blocks.WARPED_PLANKS);
-
-        // Smokers
-        RecipeGenerator.offerSmokerRecipe(exporter, Smokers.ACACIA_SMOKER, ItemTags.ACACIA_LOGS);
-        RecipeGenerator.offerSmokerRecipe(exporter, Smokers.BAMBOO_SMOKER, ModItemTags.BAMBOO_LOGS);
-        RecipeGenerator.offerSmokerRecipe(exporter, Smokers.BIRCH_SMOKER, ItemTags.BIRCH_LOGS);
-        RecipeGenerator.offerSmokerRecipe(exporter, Smokers.CHERRY_SMOKER, ItemTags.CHERRY_LOGS);
-        RecipeGenerator.offerSmokerRecipe(exporter, Smokers.CRIMSON_SMOKER, ItemTags.CRIMSON_STEMS);
-        RecipeGenerator.offerSmokerRecipe(exporter, Smokers.DARK_OAK_SMOKER, ItemTags.DARK_OAK_LOGS);
-        RecipeGenerator.offerSmokerRecipe(exporter, Smokers.JUNGLE_SMOKER, ItemTags.JUNGLE_LOGS);
-        RecipeGenerator.offerSmokerRecipe(exporter, Smokers.MANGROVE_SMOKER, ItemTags.MANGROVE_LOGS);
-        RecipeGenerator.offerSmokerRecipe(exporter, Smokers.SPRUCE_SMOKER, ItemTags.SPRUCE_LOGS);
-        RecipeGenerator.offerSmokerRecipe(exporter, Smokers.WARPED_SMOKER, ItemTags.WARPED_STEMS);
+        RecipeChecks.run();
+        offerBedRecipes(exporter);
+        offerVariantRecipes(exporter);
 
         // Chest Minecart
         ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, Items.CHEST_MINECART, 1)
-                .input(ModItemTags.CHESTS).input(Items.MINECART)
+                .input(BlockFamily.CHESTS.itemTag).input(Items.MINECART)
                 .criterion("has_minecart", VanillaRecipeProvider.conditionsFromItem(Items.MINECART))
-                .offerTo(exporter, Identifier.of("variantchests", "chest_minecart"));
+                .offerTo(exporter, Identifier.of(Initialise.MOD_ID, "chest_minecart"));
         // Hopper
         ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, Items.HOPPER, 1)
-                .input('I', Items.IRON_INGOT).input('C', ModItemTags.CHESTS)
+                .input('I', Items.IRON_INGOT).input('C', BlockFamily.CHESTS.itemTag)
                 .pattern("I I").pattern("ICI").pattern(" I ")
                 .criterion("has_iron_ingot", VanillaRecipeProvider.conditionsFromItem(Items.IRON_INGOT))
-                .offerTo(exporter, Identifier.of("variantchests", "hopper"));
+                .offerTo(exporter, Identifier.of(Initialise.MOD_ID, "hopper"));
 
         // Shulker Box
         ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, Items.SHULKER_BOX, 1)
-                .input('-', Items.SHULKER_SHELL).input('#', ModItemTags.CHESTS)
+                .input('-', Items.SHULKER_SHELL).input('#', BlockFamily.CHESTS.itemTag)
                 .pattern(" - ").pattern(" # ").pattern(" - ")
                 .criterion("has_shulker_shell", VanillaRecipeProvider.conditionsFromItem(Items.SHULKER_SHELL))
-                .offerTo(exporter, Identifier.of("variantchests", "shulker_box"));
+                .offerTo(exporter, Identifier.of(Initialise.MOD_ID, "shulker_box"));
 
+        for (BlockFamily family : BlockFamily.values()) offerUncraftingRecipe(exporter, family);
+    }
 
-        // Uncrafting
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.DECORATIONS, ModItemTags.BARRELS, Blocks.BARREL);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.MISC, ModItemTags.BEEHIVES, Blocks.BEEHIVE);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, ModItemTags.BOOKSHELVES, Blocks.BOOKSHELF);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.MISC, ModItemTags.CARTOGRAPHY_TABLES, Blocks.CARTOGRAPHY_TABLE);
-        //RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.MISC, ModItemTags.CHESTS, Blocks.CHEST);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.BUILDING_BLOCKS, ModItemTags.CHISELED_BOOKSHELVES, Blocks.CHISELED_BOOKSHELF);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.DECORATIONS, ModItemTags.COMPOSTERS, Blocks.COMPOSTER);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.MISC, ModItemTags.CRAFTING_TABLES, Blocks.CRAFTING_TABLE);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.DECORATIONS, ModItemTags.FLETCHING_TABLES, Blocks.FLETCHING_TABLE);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.DECORATIONS, ModItemTags.GRINDSTONES, Blocks.GRINDSTONE);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.REDSTONE, ModItemTags.LECTERNS, Blocks.LECTERN);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.DECORATIONS, ModItemTags.SMITHING_TABLES, Blocks.SMITHING_TABLE);
-        RecipeGenerator.offerUncraftingRecipe(exporter, RecipeCategory.DECORATIONS, ModItemTags.SMOKERS, Blocks.SMOKER);
+    private static void offerBedRecipes(RecipeExporter exporter) {
+        Beds.MOD_BEDS.forEach((id, block) -> {
+            var bed = Beds.variant(block);
+            String color = bed.color().getName();
+            Item planks = Registries.ITEM.get(Identifier.ofVanilla(bed.wood() + "_planks"));
+            Item wool = Registries.ITEM.get(Identifier.ofVanilla(color + "_wool"));
+            Item dye = Registries.ITEM.get(Identifier.ofVanilla(color + "_dye"));
+            ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, block)
+                    .pattern("WWW").pattern("PPP").input('W', wool).input('P', planks).group(bed.wood() + "_bed")
+                    .criterion("has_wool", conditionsFromItem(wool)).offerTo(exporter, id);
+            Item[] otherColors = Arrays.stream(DyeColor.values()).filter(other -> other != bed.color())
+                    .map(other -> Beds.forWood(bed.wood(), other).asItem()).toArray(Item[]::new);
+            ShapelessRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, block)
+                    .input(Ingredient.ofItems(otherColors)).input(dye).group(bed.wood() + "_bed")
+                    .criterion("has_bed", conditionsFromTag(Beds.woodTag(bed.wood())))
+                    .offerTo(exporter, id.withSuffixedPath("_from_dye"));
+        });
+        for (DyeColor color : DyeColor.values()) {
+            Item[] variants = Arrays.stream(ExtraVariants.WOODS).filter(wood -> !wood.equals("oak"))
+                    .map(wood -> Beds.forWood(wood, color).asItem()).toArray(Item[]::new);
+            ShapelessRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, Beds.vanilla(color))
+                    .input(Ingredient.ofItems(variants))
+                    .criterion("has_bed", conditionsFromTag(Beds.ITEM_TAG))
+                    .offerTo(exporter, Identifier.of(Initialise.MOD_ID, color.getName() + "_bed"));
+        }
+    }
+
+    private static void offerVariantRecipes(RecipeExporter exporter) {
+        for (BlockFamily family : BlockFamily.values()) {
+            family.variants().forEach((id, block) -> {
+                String wood = id.getPath().substring(0, id.getPath().length() - family.path.length() - 1);
+                Item planks = Registries.ITEM.get(Identifier.ofVanilla(wood + "_planks"));
+                Item slab = Registries.ITEM.get(Identifier.ofVanilla(wood + "_slab"));
+                switch (family) {
+                    case BARRELS -> offerBarrelRecipe(exporter, block, planks, slab);
+                    case NOTE_BLOCKS -> ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, block)
+                            .pattern("PPP").pattern("PRP").pattern("PPP").input('P', planks).input('R', Items.REDSTONE)
+                            .criterion("has_redstone", conditionsFromItem(Items.REDSTONE)).offerTo(exporter);
+                    case JUKEBOXES -> ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, block)
+                            .pattern("PPP").pattern("PDP").pattern("PPP").input('P', planks).input('D', Items.DIAMOND)
+                            .criterion("has_diamond", conditionsFromItem(Items.DIAMOND)).offerTo(exporter);
+                    case BEEHIVES -> offerBeehiveRecipe(exporter, block, planks);
+                    case BOOKSHELVES -> offerBookshelfRecipe(exporter, block, planks);
+                    case CARTOGRAPHY_TABLES -> offerCartographyTableRecipe(exporter, block, planks);
+                    case CHESTS -> offerChestRecipe(exporter, block, planks);
+                    case CHISELED_BOOKSHELVES -> offerChiseledBookshelfRecipe(exporter, block, planks, slab);
+                    case COMPOSTERS -> offerComposterRecipe(exporter, block, slab);
+                    case CRAFTING_TABLES -> offer2x2CompactingRecipe(exporter, RecipeCategory.MISC, block, planks);
+                    case FLETCHING_TABLES -> offerFletchingTableRecipe(exporter, block, planks);
+                    case GRINDSTONES -> offerGrindstoneRecipe(exporter, block, planks,
+                            wood.equals("crimson") || wood.equals("warped") ? Blocks.BLACKSTONE_SLAB : Blocks.STONE_SLAB);
+                    case LECTERNS -> offerLecternRecipe(exporter, block, slab, BlockFamily.BOOKSHELVES.forWood(wood));
+                    case SMITHING_TABLES -> offerSmithingTableRecipe(exporter, block, planks);
+                    case SMOKERS -> offerSmokerRecipe(exporter, block, wood.equals("bamboo") ? ExtraVariants.BAMBOO_LOGS
+                            : TagKey.of(RegistryKeys.ITEM, Identifier.ofVanilla(wood + (wood.equals("crimson") || wood.equals("warped") ? "_stems" : "_logs"))));
+                    case LOOMS -> ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, block)
+                            .pattern("SS").pattern("PP").input('S', Items.STRING).input('P', planks)
+                            .criterion("has_string", conditionsFromItem(Items.STRING)).offerTo(exporter);
+                    case CRAFTERS -> ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, block)
+                            .pattern("III").pattern("ITI").pattern("RDR")
+                            .input('I', Items.IRON_INGOT).input('T', BlockFamily.CRAFTING_TABLES.forWood(wood))
+                            .input('R', Items.REDSTONE).input('D', Items.DROPPER)
+                            .criterion("has_crafting_table", conditionsFromItem(BlockFamily.CRAFTING_TABLES.forWood(wood))).offerTo(exporter);
+                    case PISTONS -> ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, block)
+                            .pattern("PPP").pattern("CIC").pattern("CRC")
+                            .input('P', planks).input('C', Items.COBBLESTONE).input('I', Items.IRON_INGOT).input('R', Items.REDSTONE)
+                            .criterion("has_redstone", conditionsFromItem(Items.REDSTONE)).offerTo(exporter);
+                    case STICKY_PISTONS -> ShapelessRecipeJsonBuilder.create(RecipeCategory.REDSTONE, block)
+                            .input(BlockFamily.PISTONS.forWood(wood)).input(Items.SLIME_BALL)
+                            .criterion("has_piston", conditionsFromItem(BlockFamily.PISTONS.forWood(wood))).offerTo(exporter);
+                }
+            });
+        }
+        for (String wood : ExtraVariants.WOODS) {
+            if (wood.equals("crimson") || wood.equals("warped")) continue;
+            boolean bamboo = wood.equals("bamboo");
+            Item boat = Registries.ITEM.get(Identifier.ofVanilla(wood + (bamboo ? "_raft" : "_boat")));
+            Item chestBoat = Registries.ITEM.get(Identifier.ofVanilla(wood + (bamboo ? "_chest_raft" : "_chest_boat")));
+            offerCustomChestBoatRecipe(exporter, chestBoat, boat, BlockFamily.CHESTS.itemTag);
+        }
     }
 }

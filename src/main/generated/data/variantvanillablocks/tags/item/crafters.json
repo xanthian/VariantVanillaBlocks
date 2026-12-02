@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:crafter",
+    "variantvanillablocks:acacia_crafter",
+    "variantvanillablocks:bamboo_crafter",
+    "variantvanillablocks:birch_crafter",
+    "variantvanillablocks:cherry_crafter",
+    "variantvanillablocks:crimson_crafter",
+    "variantvanillablocks:dark_oak_crafter",
+    "variantvanillablocks:jungle_crafter",
+    "variantvanillablocks:mangrove_crafter",
+    "variantvanillablocks:spruce_crafter",
+    "variantvanillablocks:warped_crafter"
+  ]
+}

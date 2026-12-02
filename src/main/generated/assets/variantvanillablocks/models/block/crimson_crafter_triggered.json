@@ -1,0 +1,9 @@
+{
+  "parent": "variantvanillablocks:block/crimson_crafter",
+  "textures": {
+    "east": "variantvanillablocks:block/crimson_crafter_east_triggered",
+    "south": "variantvanillablocks:block/crimson_crafter_south_triggered",
+    "top": "variantvanillablocks:block/crimson_crafter_top_triggered",
+    "west": "variantvanillablocks:block/crimson_crafter_west_triggered"
+  }
+}

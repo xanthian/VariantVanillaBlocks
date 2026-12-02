@@ -2,9 +2,38 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "variantvanillablocks:grindstones"
-    }
+    [
+      {
+        "item": "variantvanillablocks:acacia_grindstone"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_grindstone"
+      },
+      {
+        "item": "variantvanillablocks:birch_grindstone"
+      },
+      {
+        "item": "variantvanillablocks:cherry_grindstone"
+      },
+      {
+        "item": "variantvanillablocks:crimson_grindstone"
+      },
+      {
+        "item": "variantvanillablocks:jungle_grindstone"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_grindstone"
+      },
+      {
+        "item": "variantvanillablocks:oak_grindstone"
+      },
+      {
+        "item": "variantvanillablocks:spruce_grindstone"
+      },
+      {
+        "item": "variantvanillablocks:warped_grindstone"
+      }
+    ]
   ],
   "result": {
     "count": 1,

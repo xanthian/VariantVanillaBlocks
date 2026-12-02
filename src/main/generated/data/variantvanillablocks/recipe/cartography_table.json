@@ -2,9 +2,38 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "variantvanillablocks:cartography_tables"
-    }
+    [
+      {
+        "item": "variantvanillablocks:acacia_cartography_table"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_cartography_table"
+      },
+      {
+        "item": "variantvanillablocks:birch_cartography_table"
+      },
+      {
+        "item": "variantvanillablocks:cherry_cartography_table"
+      },
+      {
+        "item": "variantvanillablocks:crimson_cartography_table"
+      },
+      {
+        "item": "variantvanillablocks:jungle_cartography_table"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_cartography_table"
+      },
+      {
+        "item": "variantvanillablocks:oak_cartography_table"
+      },
+      {
+        "item": "variantvanillablocks:spruce_cartography_table"
+      },
+      {
+        "item": "variantvanillablocks:warped_cartography_table"
+      }
+    ]
   ],
   "result": {
     "count": 1,

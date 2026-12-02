@@ -1,43 +1,27 @@
 package net.xanthian.variantvanillablocks.entity;
 
-import net.minecraft.block.Block;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Objects;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.xanthian.variantvanillablocks.block.Chests;
-import net.xanthian.variantvanillablocks.block.custom.VariantChests;
+import net.xanthian.variantvanillablocks.block.Chests.Wood;
 
-public class EntityInitialise {
-
-    public static BlockEntityType<VariantChestBlockEntity> ACACIA_CHEST;
-    public static BlockEntityType<VariantChestBlockEntity> BAMBOO_CHEST;
-    public static BlockEntityType<VariantChestBlockEntity> BIRCH_CHEST;
-    public static BlockEntityType<VariantChestBlockEntity> SPRUCE_CHEST;
-    public static BlockEntityType<VariantChestBlockEntity> CHERRY_CHEST;
-    public static BlockEntityType<VariantChestBlockEntity> CRIMSON_CHEST;
-    public static BlockEntityType<VariantChestBlockEntity> DARK_OAK_CHEST;
-    public static BlockEntityType<VariantChestBlockEntity> JUNGLE_CHEST;
-    public static BlockEntityType<VariantChestBlockEntity> MANGROVE_CHEST;
-    public static BlockEntityType<VariantChestBlockEntity> OAK_CHEST;
-    public static BlockEntityType<VariantChestBlockEntity> WARPED_CHEST;
+public final class EntityInitialise {
+    private static final Map<Wood, BlockEntityType<VariantChestBlockEntity>> CHEST_TYPES = new EnumMap<>(Wood.class);
 
     public static void registerBlockEntities() {
-        ACACIA_CHEST = register(VariantChests.ACACIA, Chests.ACACIA_CHEST);
-        BAMBOO_CHEST = register(VariantChests.BAMBOO, Chests.BAMBOO_CHEST);
-        BIRCH_CHEST = register(VariantChests.BIRCH, Chests.BIRCH_CHEST);
-        CHERRY_CHEST = register(VariantChests.CHERRY, Chests.CHERRY_CHEST);
-        CRIMSON_CHEST = register(VariantChests.CRIMSON, Chests.CRIMSON_CHEST);
-        DARK_OAK_CHEST = register(VariantChests.DARK_OAK, Chests.DARK_OAK_CHEST);
-        JUNGLE_CHEST = register(VariantChests.JUNGLE, Chests.JUNGLE_CHEST);
-        MANGROVE_CHEST = register(VariantChests.MANGROVE, Chests.MANGROVE_CHEST);
-        OAK_CHEST = register(VariantChests.OAK, Chests.OAK_CHEST);
-        SPRUCE_CHEST = register(VariantChests.SPRUCE, Chests.SPRUCE_CHEST);
-        WARPED_CHEST = register(VariantChests.WARPED, Chests.WARPED_CHEST);
+        for (Wood wood : Wood.values()) {
+            var block = Chests.MOD_CHESTS.get(wood.getId());
+            if (block == null) throw new IllegalStateException("Chest block must be registered first: " + wood.getId());
+            var type = BlockEntityType.Builder.create((pos, state) -> new VariantChestBlockEntity(wood, pos, state), block).build(null);
+            CHEST_TYPES.put(wood, Registry.register(Registries.BLOCK_ENTITY_TYPE, wood.getId(), type));
+        }
     }
 
-    private static BlockEntityType<VariantChestBlockEntity> register(VariantChests type, Block... block) {
-        return Registry.register(Registries.BLOCK_ENTITY_TYPE, type.getId(),
-                BlockEntityType. Builder. create((pos, state) -> new VariantChestBlockEntity(type, pos, state),
-                        block).build(null));
+    public static BlockEntityType<VariantChestBlockEntity> chestType(Wood wood) {
+        return Objects.requireNonNull(CHEST_TYPES.get(wood), "Chest entity type not registered: " + wood);
     }
 }

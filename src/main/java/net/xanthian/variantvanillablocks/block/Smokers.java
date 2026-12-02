@@ -1,51 +1,43 @@
 package net.xanthian.variantvanillablocks.block;
 
-import com.google.common.collect.Maps;
-import net.minecraft.item.Item;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import net.minecraft.block.*;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.SmokerBlock;
-import net.minecraft.item.BlockItem;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
-import net.xanthian.variantvanillablocks.Initialise;
 
-import java.util.Map;
-
-public class Smokers {
+public final class Smokers {
+    private Smokers() { }
 
     public static final SmokerBlock ACACIA_SMOKER = new SmokerBlock(AbstractBlock.Settings.copy(Blocks.SMOKER));
     public static final SmokerBlock BAMBOO_SMOKER = new SmokerBlock(AbstractBlock.Settings.copy(Blocks.SMOKER));
     public static final SmokerBlock BIRCH_SMOKER = new SmokerBlock(AbstractBlock.Settings.copy(Blocks.SMOKER));
     public static final SmokerBlock CHERRY_SMOKER = new SmokerBlock(AbstractBlock.Settings.copy(Blocks.SMOKER));
-    public static final SmokerBlock CRIMSON_SMOKER = new SmokerBlock(AbstractBlock.Settings.copy(Blocks.SMOKER));
+    public static final SmokerBlock CRIMSON_SMOKER = new SmokerBlock(BlockRegistration.nonFlammable(AbstractBlock.Settings.copy(Blocks.SMOKER)));
     public static final SmokerBlock DARK_OAK_SMOKER = new SmokerBlock(AbstractBlock.Settings.copy(Blocks.SMOKER));
     public static final SmokerBlock JUNGLE_SMOKER = new SmokerBlock(AbstractBlock.Settings.copy(Blocks.SMOKER));
     public static final SmokerBlock MANGROVE_SMOKER = new SmokerBlock(AbstractBlock.Settings.copy(Blocks.SMOKER));
     // Vanilla Smoker block is made from Oak
     public static final SmokerBlock SPRUCE_SMOKER = new SmokerBlock(AbstractBlock.Settings.copy(Blocks.SMOKER));
-    public static final SmokerBlock WARPED_SMOKER = new SmokerBlock(AbstractBlock.Settings.copy(Blocks.SMOKER));
-    public static Map<Identifier, Block> MOD_SMOKERS = Maps.newHashMap();
+    public static final SmokerBlock WARPED_SMOKER = new SmokerBlock(BlockRegistration.nonFlammable(AbstractBlock.Settings.copy(Blocks.SMOKER)));
+    public static final Map<Identifier, Block> MOD_SMOKERS = new LinkedHashMap<>();
 
     public static void registerVanillaSmokers() {
-        registerSmokerBlock("acacia_smoker", ACACIA_SMOKER);
-        registerSmokerBlock("bamboo_smoker", BAMBOO_SMOKER);
-        registerSmokerBlock("birch_smoker", BIRCH_SMOKER);
-        registerSmokerBlock("cherry_smoker", CHERRY_SMOKER);
-        registerSmokerBlock("crimson_smoker", CRIMSON_SMOKER);
-        registerSmokerBlock("dark_oak_smoker", DARK_OAK_SMOKER);
-        registerSmokerBlock("jungle_smoker", JUNGLE_SMOKER);
-        registerSmokerBlock("mangrove_smoker", MANGROVE_SMOKER);
-        registerSmokerBlock("spruce_smoker", SPRUCE_SMOKER);
-        registerSmokerBlock("warped_smoker", WARPED_SMOKER);
+        registerBlock("acacia_smoker", ACACIA_SMOKER);
+        registerBlock("bamboo_smoker", BAMBOO_SMOKER);
+        registerBlock("birch_smoker", BIRCH_SMOKER);
+        registerBlock("cherry_smoker", CHERRY_SMOKER);
+        registerBlock("crimson_smoker", CRIMSON_SMOKER);
+        registerBlock("dark_oak_smoker", DARK_OAK_SMOKER);
+        registerBlock("jungle_smoker", JUNGLE_SMOKER);
+        registerBlock("mangrove_smoker", MANGROVE_SMOKER);
+        registerBlock("spruce_smoker", SPRUCE_SMOKER);
+        registerBlock("warped_smoker", WARPED_SMOKER);
     }
 
-    private static void registerSmokerBlock(String name, Block block) {
-        Identifier identifier = Identifier.of(Initialise.MOD_ID, name);
-        Registry.register(Registries.BLOCK, identifier, block);
-        Registry.register(Registries.ITEM, identifier, new BlockItem(block, new Item.Settings()));
-        MOD_SMOKERS.put(identifier, block);
+    private static void registerBlock(String name, Block block) {
+        BlockRegistration.register(name, block, MOD_SMOKERS);
     }
 }

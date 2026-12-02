@@ -2,9 +2,38 @@
   "type": "minecraft:crafting_shapeless",
   "category": "redstone",
   "ingredients": [
-    {
-      "tag": "variantvanillablocks:lecterns"
-    }
+    [
+      {
+        "item": "variantvanillablocks:acacia_lectern"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_lectern"
+      },
+      {
+        "item": "variantvanillablocks:birch_lectern"
+      },
+      {
+        "item": "variantvanillablocks:cherry_lectern"
+      },
+      {
+        "item": "variantvanillablocks:crimson_lectern"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_lectern"
+      },
+      {
+        "item": "variantvanillablocks:jungle_lectern"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_lectern"
+      },
+      {
+        "item": "variantvanillablocks:spruce_lectern"
+      },
+      {
+        "item": "variantvanillablocks:warped_lectern"
+      }
+    ]
   ],
   "result": {
     "count": 1,

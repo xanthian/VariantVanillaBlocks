@@ -2,6 +2,7 @@
   "values": [
     "#variantvanillablocks:barrels",
     "#variantvanillablocks:beehives",
+    "#variantvanillablocks:bookshelves",
     "#variantvanillablocks:cartography_tables",
     "#variantvanillablocks:chests",
     "#variantvanillablocks:chiseled_bookshelves",
@@ -9,6 +10,9 @@
     "#variantvanillablocks:crafting_tables",
     "#variantvanillablocks:fletching_tables",
     "#variantvanillablocks:lecterns",
+    "#variantvanillablocks:looms",
+    "#variantvanillablocks:jukeboxes",
+    "#variantvanillablocks:note_blocks",
     "#variantvanillablocks:smithing_tables"
   ]
 }

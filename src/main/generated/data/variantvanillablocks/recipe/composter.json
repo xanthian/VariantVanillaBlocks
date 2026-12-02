@@ -2,9 +2,38 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "variantvanillablocks:composters"
-    }
+    [
+      {
+        "item": "variantvanillablocks:acacia_composter"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_composter"
+      },
+      {
+        "item": "variantvanillablocks:birch_composter"
+      },
+      {
+        "item": "variantvanillablocks:cherry_composter"
+      },
+      {
+        "item": "variantvanillablocks:crimson_composter"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_composter"
+      },
+      {
+        "item": "variantvanillablocks:jungle_composter"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_composter"
+      },
+      {
+        "item": "variantvanillablocks:oak_composter"
+      },
+      {
+        "item": "variantvanillablocks:warped_composter"
+      }
+    ]
   ],
   "result": {
     "count": 1,

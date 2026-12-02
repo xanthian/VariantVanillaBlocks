@@ -1,0 +1,9 @@
+{
+  "parent": "variantvanillablocks:block/mangrove_crafter_triggered",
+  "textures": {
+    "east": "variantvanillablocks:block/mangrove_crafter_east_crafting",
+    "north": "variantvanillablocks:block/mangrove_crafter_north_crafting",
+    "top": "variantvanillablocks:block/mangrove_crafter_top_crafting",
+    "west": "variantvanillablocks:block/mangrove_crafter_west_crafting"
+  }
+}

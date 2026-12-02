@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "spruce_bed",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:spruce_white_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_orange_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_light_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_light_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_cyan_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_brown_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_green_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_red_bed"
+      },
+      {
+        "item": "variantvanillablocks:spruce_black_bed"
+      }
+    ],
+    {
+      "item": "minecraft:gray_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:spruce_gray_bed"
+  }
+}

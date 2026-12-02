@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:spruce_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_blue_bed"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:blue_bed"
+  }
+}

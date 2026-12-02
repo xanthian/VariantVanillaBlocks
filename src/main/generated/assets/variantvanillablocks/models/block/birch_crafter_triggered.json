@@ -1,0 +1,9 @@
+{
+  "parent": "variantvanillablocks:block/birch_crafter",
+  "textures": {
+    "east": "variantvanillablocks:block/birch_crafter_east_triggered",
+    "south": "variantvanillablocks:block/birch_crafter_south_triggered",
+    "top": "variantvanillablocks:block/birch_crafter_top_triggered",
+    "west": "variantvanillablocks:block/birch_crafter_west_triggered"
+  }
+}

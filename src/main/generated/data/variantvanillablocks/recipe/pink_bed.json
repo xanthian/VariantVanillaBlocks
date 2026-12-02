@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:spruce_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_pink_bed"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:pink_bed"
+  }
+}

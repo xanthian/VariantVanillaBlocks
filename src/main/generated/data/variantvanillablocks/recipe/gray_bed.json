@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:spruce_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_gray_bed"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:gray_bed"
+  }
+}

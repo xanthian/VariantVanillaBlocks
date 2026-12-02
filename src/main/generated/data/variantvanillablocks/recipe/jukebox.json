@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:oak_jukebox"
+      },
+      {
+        "item": "variantvanillablocks:spruce_jukebox"
+      },
+      {
+        "item": "variantvanillablocks:birch_jukebox"
+      },
+      {
+        "item": "variantvanillablocks:jungle_jukebox"
+      },
+      {
+        "item": "variantvanillablocks:acacia_jukebox"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_jukebox"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_jukebox"
+      },
+      {
+        "item": "variantvanillablocks:cherry_jukebox"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_jukebox"
+      },
+      {
+        "item": "variantvanillablocks:crimson_jukebox"
+      },
+      {
+        "item": "variantvanillablocks:warped_jukebox"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:jukebox"
+  }
+}

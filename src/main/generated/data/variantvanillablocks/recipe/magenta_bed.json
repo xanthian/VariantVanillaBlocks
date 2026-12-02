@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:spruce_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_magenta_bed"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:magenta_bed"
+  }
+}

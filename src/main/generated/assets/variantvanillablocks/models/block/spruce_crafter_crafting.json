@@ -1,0 +1,9 @@
+{
+  "parent": "variantvanillablocks:block/spruce_crafter_triggered",
+  "textures": {
+    "east": "variantvanillablocks:block/spruce_crafter_east_crafting",
+    "north": "variantvanillablocks:block/spruce_crafter_north_crafting",
+    "top": "variantvanillablocks:block/spruce_crafter_top_crafting",
+    "west": "variantvanillablocks:block/spruce_crafter_west_crafting"
+  }
+}

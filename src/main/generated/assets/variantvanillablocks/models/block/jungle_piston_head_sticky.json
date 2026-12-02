@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_piston_head",
+  "textures": {
+    "platform": "variantvanillablocks:block/jungle_piston_top_sticky",
+    "side": "variantvanillablocks:block/jungle_piston_side",
+    "unsticky": "variantvanillablocks:block/jungle_piston_top"
+  }
+}

@@ -2,9 +2,38 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "variantvanillablocks:fletching_tables"
-    }
+    [
+      {
+        "item": "variantvanillablocks:acacia_fletching_table"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_fletching_table"
+      },
+      {
+        "item": "variantvanillablocks:cherry_fletching_table"
+      },
+      {
+        "item": "variantvanillablocks:crimson_fletching_table"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_fletching_table"
+      },
+      {
+        "item": "variantvanillablocks:jungle_fletching_table"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_fletching_table"
+      },
+      {
+        "item": "variantvanillablocks:oak_fletching_table"
+      },
+      {
+        "item": "variantvanillablocks:spruce_fletching_table"
+      },
+      {
+        "item": "variantvanillablocks:warped_fletching_table"
+      }
+    ]
   ],
   "result": {
     "count": 1,

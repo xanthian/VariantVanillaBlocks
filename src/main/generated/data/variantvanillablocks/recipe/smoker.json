@@ -2,9 +2,38 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "variantvanillablocks:smokers"
-    }
+    [
+      {
+        "item": "variantvanillablocks:acacia_smoker"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_smoker"
+      },
+      {
+        "item": "variantvanillablocks:birch_smoker"
+      },
+      {
+        "item": "variantvanillablocks:cherry_smoker"
+      },
+      {
+        "item": "variantvanillablocks:crimson_smoker"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_smoker"
+      },
+      {
+        "item": "variantvanillablocks:jungle_smoker"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_smoker"
+      },
+      {
+        "item": "variantvanillablocks:spruce_smoker"
+      },
+      {
+        "item": "variantvanillablocks:warped_smoker"
+      }
+    ]
   ],
   "result": {
     "count": 1,

@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "acacia_bed",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:acacia_white_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_orange_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_light_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_light_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_cyan_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_brown_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_green_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_red_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_black_bed"
+      }
+    ],
+    {
+      "item": "minecraft:pink_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:acacia_pink_bed"
+  }
+}

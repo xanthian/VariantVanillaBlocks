@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:acacia_loom"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_loom"
+      },
+      {
+        "item": "variantvanillablocks:birch_loom"
+      },
+      {
+        "item": "variantvanillablocks:cherry_loom"
+      },
+      {
+        "item": "variantvanillablocks:crimson_loom"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_loom"
+      },
+      {
+        "item": "variantvanillablocks:jungle_loom"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_loom"
+      },
+      {
+        "item": "variantvanillablocks:spruce_loom"
+      },
+      {
+        "item": "variantvanillablocks:warped_loom"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:loom"
+  }
+}

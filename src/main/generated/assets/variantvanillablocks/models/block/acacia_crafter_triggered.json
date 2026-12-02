@@ -1,0 +1,9 @@
+{
+  "parent": "variantvanillablocks:block/acacia_crafter",
+  "textures": {
+    "east": "variantvanillablocks:block/acacia_crafter_east_triggered",
+    "south": "variantvanillablocks:block/acacia_crafter_south_triggered",
+    "top": "variantvanillablocks:block/acacia_crafter_top_triggered",
+    "west": "variantvanillablocks:block/acacia_crafter_west_triggered"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "birch_bed",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:birch_white_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_orange_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_light_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_light_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_cyan_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_brown_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_green_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_red_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_black_bed"
+      }
+    ],
+    {
+      "item": "minecraft:yellow_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:birch_yellow_bed"
+  }
+}

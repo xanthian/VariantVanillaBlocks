@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "variantchests:shulker_box"
+        "recipe": "variantvanillablocks:shulker_box"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "variantchests:shulker_box"
+      "variantvanillablocks:shulker_box"
     ]
   }
 }

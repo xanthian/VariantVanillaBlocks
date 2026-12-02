@@ -2,9 +2,38 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "variantvanillablocks:beehives"
-    }
+    [
+      {
+        "item": "variantvanillablocks:acacia_beehive"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_beehive"
+      },
+      {
+        "item": "variantvanillablocks:cherry_beehive"
+      },
+      {
+        "item": "variantvanillablocks:crimson_beehive"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_beehive"
+      },
+      {
+        "item": "variantvanillablocks:jungle_beehive"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_beehive"
+      },
+      {
+        "item": "variantvanillablocks:birch_beehive"
+      },
+      {
+        "item": "variantvanillablocks:spruce_beehive"
+      },
+      {
+        "item": "variantvanillablocks:warped_beehive"
+      }
+    ]
   ],
   "result": {
     "count": 1,

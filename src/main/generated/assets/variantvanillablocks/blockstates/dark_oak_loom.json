@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "variantvanillablocks:block/dark_oak_loom",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "variantvanillablocks:block/dark_oak_loom"
+    },
+    "facing=south": {
+      "model": "variantvanillablocks:block/dark_oak_loom",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "variantvanillablocks:block/dark_oak_loom",
+      "y": 270
+    }
+  }
+}

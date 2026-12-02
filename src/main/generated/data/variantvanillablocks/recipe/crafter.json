@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:acacia_crafter"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_crafter"
+      },
+      {
+        "item": "variantvanillablocks:birch_crafter"
+      },
+      {
+        "item": "variantvanillablocks:cherry_crafter"
+      },
+      {
+        "item": "variantvanillablocks:crimson_crafter"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_crafter"
+      },
+      {
+        "item": "variantvanillablocks:jungle_crafter"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_crafter"
+      },
+      {
+        "item": "variantvanillablocks:spruce_crafter"
+      },
+      {
+        "item": "variantvanillablocks:warped_crafter"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:crafter"
+  }
+}

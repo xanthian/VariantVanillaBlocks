@@ -1,0 +1,9 @@
+{
+  "parent": "variantvanillablocks:block/dark_oak_crafter",
+  "textures": {
+    "east": "variantvanillablocks:block/dark_oak_crafter_east_triggered",
+    "south": "variantvanillablocks:block/dark_oak_crafter_south_triggered",
+    "top": "variantvanillablocks:block/dark_oak_crafter_top_triggered",
+    "west": "variantvanillablocks:block/dark_oak_crafter_west_triggered"
+  }
+}

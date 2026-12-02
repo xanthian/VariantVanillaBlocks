@@ -1,6 +1,19 @@
 {
   "values": [
+    "#variantvanillablocks:crafters",
     "#variantvanillablocks:grindstones",
-    "#variantvanillablocks:smokers"
+    "#variantvanillablocks:pistons",
+    "#variantvanillablocks:smokers",
+    "#variantvanillablocks:sticky_pistons",
+    "variantvanillablocks:spruce_piston_head",
+    "variantvanillablocks:birch_piston_head",
+    "variantvanillablocks:jungle_piston_head",
+    "variantvanillablocks:acacia_piston_head",
+    "variantvanillablocks:dark_oak_piston_head",
+    "variantvanillablocks:mangrove_piston_head",
+    "variantvanillablocks:cherry_piston_head",
+    "variantvanillablocks:bamboo_piston_head",
+    "variantvanillablocks:crimson_piston_head",
+    "variantvanillablocks:warped_piston_head"
   ]
 }

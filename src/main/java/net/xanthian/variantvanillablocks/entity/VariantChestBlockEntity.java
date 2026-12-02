@@ -4,25 +4,23 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.ChestBlockEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
-import net.xanthian.variantvanillablocks.block.custom.VariantChests;
-
-import java.util.Locale;
+import net.xanthian.variantvanillablocks.block.Chests.Wood;
 
 public class VariantChestBlockEntity extends ChestBlockEntity {
 
-    private final VariantChests chestType;
+    private final Wood chestType;
 
-    public VariantChestBlockEntity(VariantChests chestType, BlockPos blockPos, BlockState blockState) {
+    public VariantChestBlockEntity(Wood chestType, BlockPos blockPos, BlockState blockState) {
         super(chestType.getBlockEntityType(), blockPos, blockState);
         this.chestType = chestType;
     }
 
-    public VariantChests getChestType() {
+    public Wood getChestType() {
         return chestType;
     }
 
     @Override
     protected Text getContainerName() {
-        return Text.translatable("container.variantvanillablocks." + chestType.name().toLowerCase(Locale.ROOT) + "_chest");
+        return Text.translatable(chestType.containerName());
     }
 }

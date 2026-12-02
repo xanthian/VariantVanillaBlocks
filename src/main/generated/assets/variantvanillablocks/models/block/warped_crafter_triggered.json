@@ -1,0 +1,9 @@
+{
+  "parent": "variantvanillablocks:block/warped_crafter",
+  "textures": {
+    "east": "variantvanillablocks:block/warped_crafter_east_triggered",
+    "south": "variantvanillablocks:block/warped_crafter_south_triggered",
+    "top": "variantvanillablocks:block/warped_crafter_top_triggered",
+    "west": "variantvanillablocks:block/warped_crafter_west_triggered"
+  }
+}

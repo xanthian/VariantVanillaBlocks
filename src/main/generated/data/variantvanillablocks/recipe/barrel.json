@@ -2,9 +2,38 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "variantvanillablocks:barrels"
-    }
+    [
+      {
+        "item": "variantvanillablocks:acacia_barrel"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_barrel"
+      },
+      {
+        "item": "variantvanillablocks:birch_barrel"
+      },
+      {
+        "item": "variantvanillablocks:cherry_barrel"
+      },
+      {
+        "item": "variantvanillablocks:crimson_barrel"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_barrel"
+      },
+      {
+        "item": "variantvanillablocks:jungle_barrel"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_barrel"
+      },
+      {
+        "item": "variantvanillablocks:oak_barrel"
+      },
+      {
+        "item": "variantvanillablocks:warped_barrel"
+      }
+    ]
   ],
   "result": {
     "count": 1,

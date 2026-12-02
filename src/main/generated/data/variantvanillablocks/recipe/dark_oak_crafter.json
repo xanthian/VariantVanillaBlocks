@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "D": {
+      "item": "minecraft:dropper"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "T": {
+      "item": "variantvanillablocks:dark_oak_crafting_table"
+    }
+  },
+  "pattern": [
+    "III",
+    "ITI",
+    "RDR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:dark_oak_crafter"
+  }
+}

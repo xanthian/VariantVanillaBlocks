@@ -1,166 +1,65 @@
 package net.xanthian.variantvanillablocks.datagen;
 
+import java.util.concurrent.CompletableFuture;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.block.Block;
-import net.minecraft.registry.Registries;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.registry.tag.TagKey;
+import net.minecraft.util.DyeColor;
 import net.minecraft.util.Identifier;
 import net.xanthian.variantvanillablocks.block.*;
 
-import java.util.concurrent.CompletableFuture;
-
-import static net.xanthian.variantvanillablocks.Initialise.MOD_ID;
-
 public class BlockTagGenerator extends FabricTagProvider.BlockTagProvider {
-    private static final TagKey<Block> BARRELS = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "barrels"));
-    private static final TagKey<Block> BEEHIVES = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "beehives"));
-    private static final TagKey<Block> BOOKSHELVES = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "bookshelves"));
-    private static final TagKey<Block> CARTOGRAPHY_TABLES = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "cartography_tables"));
-    private static final TagKey<Block> CHESTS = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "chests"));
-    private static final TagKey<Block> CHISELED_BOOKSHELVES = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "chiseled_bookshelves"));
-    private static final TagKey<Block> COMPOSTERS = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "composters"));
-    private static final TagKey<Block> CRAFTING_TABLES = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "crafting_tables"));
-    private static final TagKey<Block> FLETCHING_TABLES = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "fletching_tables"));
-    private static final TagKey<Block> GRINDSTONES = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "grindstones"));
-    private static final TagKey<Block> LECTERNS = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "lecterns"));
-    private static final TagKey<Block> SMITHING_TABLES = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "smithing_tables"));
-    private static final TagKey<Block> SMOKERS = TagKey.of(Registries.BLOCK.getKey(), Identifier.of(MOD_ID, "smokers"));
-    private static final TagKey<Block> BEE_HOME = TagKey.of(Registries.BLOCK.getKey(), Identifier.of("minecraft:point_of_interest_type/bee_home"));
-    private static final TagKey<Block> C_BOOKSHELF = TagKey.of(Registries.BLOCK.getKey(), Identifier.of("c:bookshelves"));
-    private static final TagKey<Block> C_CHESTS = TagKey.of(Registries.BLOCK.getKey(), Identifier.of("c:chests"));
-    private static final TagKey<Block> C_JOB_SITE = TagKey.of(Registries.BLOCK.getKey(), Identifier.of("c:villager_job_sites"));
-    private static final TagKey<Block> C_WORKBENCH = TagKey.of(Registries.BLOCK.getKey(), Identifier.of("c:workbench"));
-    private static final TagKey<Block> C_WOODEN_BARRELS = TagKey.of(Registries.BLOCK.getKey(), Identifier.of("c:wooden_barrels"));
-    private static final TagKey<Block> C_WOODEN_CHESTS = TagKey.of(Registries.BLOCK.getKey(), Identifier.of("c:wooden_chests"));
-
-    public BlockTagGenerator(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
-        super(output, registriesFuture);
+    public BlockTagGenerator(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registries) {
+        super(output, registries);
     }
 
     @Override
-    protected void configure(RegistryWrapper.WrapperLookup arg) {
-
-        for (Block block : Barrels.MOD_BARRELS.values()) {
-            getOrCreateTagBuilder(BARRELS)
-                    .add(block);
+    protected void configure(RegistryWrapper.WrapperLookup registries) {
+        for (DyeColor color : DyeColor.values()) getOrCreateTagBuilder(Beds.BLOCK_TAG).add(Beds.vanilla(color));
+        Beds.MOD_BEDS.values().forEach(block -> {
+            getOrCreateTagBuilder(Beds.BLOCK_TAG).add(block);
+            getOrCreateTagBuilder(BlockTags.BEDS).add(block);
+        });
+        for (BlockFamily family : BlockFamily.values()) {
+            getOrCreateTagBuilder(family.blockTag).add(family.vanilla);
+            family.variants().values().forEach(block -> getOrCreateTagBuilder(family.blockTag).add(block));
+            switch (family) {
+                case CRAFTERS, PISTONS, STICKY_PISTONS, GRINDSTONES, SMOKERS -> include(BlockTags.PICKAXE_MINEABLE, family);
+                default -> include(BlockTags.AXE_MINEABLE, family);
+            }
         }
+        PistonHeads.MOD_PISTON_HEADS.values().forEach(block -> getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE).add(block));
+        include(BlockTags.NEEDS_STONE_TOOL, BlockFamily.CRAFTERS);
+        include(BlockTags.INCORRECT_FOR_WOODEN_TOOL, BlockFamily.CRAFTERS);
+        include(BlockTags.INCORRECT_FOR_GOLD_TOOL, BlockFamily.CRAFTERS);
+        include(BlockTags.BEEHIVES, BlockFamily.BEEHIVES);
+        include(BlockTags.DOES_NOT_BLOCK_HOPPERS, BlockFamily.BEEHIVES);
+        include(BlockTags.GUARDED_BY_PIGLINS, BlockFamily.BARRELS, BlockFamily.CHESTS);
+        include(BlockTags.ENCHANTMENT_POWER_PROVIDER, BlockFamily.BOOKSHELVES);
+        include(tag("minecraft:features_cannot_replace"), BlockFamily.CHESTS);
+        include(tag("minecraft:lava_pool_stone_cannot_replace"), BlockFamily.CHESTS);
+        include(tag("minecraft:point_of_interest_type/bee_home"), BlockFamily.BEEHIVES);
+        include(ConventionalBlockTags.VILLAGER_JOB_SITES, BlockFamily.BARRELS, BlockFamily.CARTOGRAPHY_TABLES,
+                BlockFamily.COMPOSTERS, BlockFamily.FLETCHING_TABLES, BlockFamily.GRINDSTONES,
+                BlockFamily.LECTERNS, BlockFamily.LOOMS, BlockFamily.SMITHING_TABLES, BlockFamily.SMOKERS);
+        include(ConventionalBlockTags.PLAYER_WORKSTATIONS_CRAFTING_TABLES, BlockFamily.CRAFTING_TABLES);
+        include(ConventionalBlockTags.BOOKSHELVES, BlockFamily.BOOKSHELVES);
+        include(ConventionalBlockTags.WOODEN_BARRELS, BlockFamily.BARRELS);
+        include(ConventionalBlockTags.BARRELS, BlockFamily.BARRELS);
+        include(ConventionalBlockTags.CHESTS, BlockFamily.CHESTS);
+        include(ConventionalBlockTags.WOODEN_CHESTS, BlockFamily.CHESTS);
+    }
 
-        for (Block block : Beehives.MOD_BEEHIVES.values()) {
-            getOrCreateTagBuilder(BEEHIVES)
-                    .add(block);
-        }
+    private void include(TagKey<Block> target, BlockFamily... families) {
+        for (BlockFamily family : families) getOrCreateTagBuilder(target).addTag(family.blockTag);
+    }
 
-        for (Block block : Bookshelves.MOD_BOOKSHELVES.values()) {
-            getOrCreateTagBuilder(BOOKSHELVES)
-                    .add(block);
-        }
-
-        for (Block block : CartographyTables.MOD_CARTOGRAPHY_TABLES.values()) {
-            getOrCreateTagBuilder(CARTOGRAPHY_TABLES)
-                    .add(block);
-        }
-
-        for (Block block : Chests.MOD_CHESTS.values()) {
-            getOrCreateTagBuilder(CHESTS)
-                    .add(block);
-        }
-
-        for (Block block : ChiseledBookshelves.MOD_CHISELED_BOOKSHELVES.values()) {
-            getOrCreateTagBuilder(CHISELED_BOOKSHELVES)
-                    .add(block);
-        }
-
-        for (Block block : Composters.MOD_COMPOSTERS.values()) {
-            getOrCreateTagBuilder(COMPOSTERS)
-                    .add(block);
-        }
-
-        for (Block block : CraftingTables.MOD_CRAFTING_TABLES.values()) {
-            getOrCreateTagBuilder(CRAFTING_TABLES)
-                    .add(block);
-        }
-
-        for (Block block : FletchingTables.MOD_FLETCHING_TABLES.values()) {
-            getOrCreateTagBuilder(FLETCHING_TABLES)
-                    .add(block);
-        }
-
-        for (Block block : Grindstones.MOD_GRINDSTONES.values()) {
-            getOrCreateTagBuilder(GRINDSTONES)
-                    .add(block);
-        }
-
-        for (Block block : Lecterns.MOD_LECTERNS.values()) {
-            getOrCreateTagBuilder(LECTERNS)
-                    .add(block);
-        }
-
-        for (Block block : SmithingTables.MOD_SMITHING_TABLES.values()) {
-            getOrCreateTagBuilder(SMITHING_TABLES)
-                    .add(block);
-        }
-
-        for (Block block : Smokers.MOD_SMOKERS.values()) {
-            getOrCreateTagBuilder(SMOKERS)
-                    .add(block);
-        }
-
-        getOrCreateTagBuilder(BlockTags.AXE_MINEABLE)
-                .addTag(BARRELS)
-                .addTag(BEEHIVES)
-                .addTag(CARTOGRAPHY_TABLES)
-                .addTag(CHESTS)
-                .addTag(CHISELED_BOOKSHELVES)
-                .addTag(COMPOSTERS)
-                .addTag(CRAFTING_TABLES)
-                .addTag(FLETCHING_TABLES)
-                .addTag(LECTERNS)
-                .addTag(SMITHING_TABLES);
-
-        getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
-                .addTag(GRINDSTONES)
-                .addTag(SMOKERS);
-
-        getOrCreateTagBuilder(C_JOB_SITE)
-                .addTag(BARRELS)
-                .addTag(CARTOGRAPHY_TABLES)
-                .addTag(COMPOSTERS)
-                .addTag(FLETCHING_TABLES)
-                .addTag(GRINDSTONES)
-                .addTag(LECTERNS)
-                .addTag(SMITHING_TABLES)
-                .addTag(SMOKERS);
-
-        getOrCreateTagBuilder(C_WORKBENCH)
-                .addTag(CRAFTING_TABLES);
-
-        getOrCreateTagBuilder(C_BOOKSHELF)
-                .addTag(BOOKSHELVES);
-
-        getOrCreateTagBuilder(C_WOODEN_BARRELS)
-                .addTag(BARRELS);
-
-        getOrCreateTagBuilder(C_CHESTS)
-                .addTag(CHESTS);
-
-        getOrCreateTagBuilder(C_WOODEN_CHESTS)
-                .addTag(CHESTS);
-
-        getOrCreateTagBuilder(BEE_HOME)
-                .addTag(BEEHIVES);
-
-        getOrCreateTagBuilder(BlockTags.BEEHIVES)
-                .addTag(BEEHIVES);
-
-        getOrCreateTagBuilder(BlockTags.GUARDED_BY_PIGLINS)
-                .addTag(BARRELS)
-                .addTag(CHESTS);
-
-        getOrCreateTagBuilder(BlockTags.ENCHANTMENT_POWER_PROVIDER)
-                .addTag(BOOKSHELVES);
-
+    private static TagKey<Block> tag(String id) {
+        return TagKey.of(RegistryKeys.BLOCK, Identifier.of(id));
     }
 }

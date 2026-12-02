@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:spruce_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_lime_bed"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:lime_bed"
+  }
+}

@@ -1,5 +1,7 @@
 package net.xanthian.variantvanillablocks.datagen;
 
+import com.google.gson.JsonObject;
+import java.util.Optional;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.block.Block;
@@ -11,188 +13,114 @@ import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Direction;
 import net.xanthian.variantvanillablocks.block.*;
-import net.xanthian.variantvanillablocks.block.custom.VariantChests;
-import net.xanthian.variantvanillablocks.utils.ModModel;
-import net.xanthian.variantvanillablocks.utils.ModTextureKey;
-import net.xanthian.variantvanillablocks.utils.ModTextureMap;
+import net.xanthian.variantvanillablocks.Initialise;
 
 public class ModelGenerator extends FabricModelProvider {
+    private static final TextureKey SIDES_TEXTURE = TextureKey.of("sides");
+    private static final TextureKey BASE_TEXTURE = TextureKey.of("base");
+    private static final TextureKey PIVOT_TEXTURE = TextureKey.of("pivot");
+    private static final TextureKey ROUND_TEXTURE = TextureKey.of("round");
+    private static final TextureKey LEG_TEXTURE = TextureKey.of("leg");
+    private static final TextureKey CHEST_TEXTURE = TextureKey.of("chest");
+    private static final Model CHEST_MODEL = model("variantchest", CHEST_TEXTURE);
+    private static final Model COMPOSTER_MODEL = model("variantcomposter", TextureKey.TOP, TextureKey.BOTTOM, TextureKey.SIDE, TextureKey.INSIDE, TextureKey.PARTICLE);
+    private static final Model GRINDSTONE_MODEL = model("variantgrindstone", PIVOT_TEXTURE, TextureKey.SIDE, ROUND_TEXTURE, LEG_TEXTURE, TextureKey.PARTICLE);
+    private static final Model LECTERN_MODEL = model("variantlectern", BASE_TEXTURE, TextureKey.BOTTOM, SIDES_TEXTURE, TextureKey.FRONT, TextureKey.TOP, TextureKey.PARTICLE);
+
+    private static Identifier blockModelId(String path) {
+        return Identifier.of(Initialise.MOD_ID, "block/" + path);
+    }
+
+    private static Model model(String parent, TextureKey... textures) {
+        return new Model(Optional.of(blockModelId(parent)), Optional.empty(), textures);
+    }
+
 
     public ModelGenerator(FabricDataOutput output) {
         super(output);
     }
 
-    public static Identifier getMCBlockId(String id) {
+    private static Identifier getMCBlockId(String id) {
         return Identifier.of(id);
     }
 
-    public static Identifier getId(Block block) {
+    private static Identifier getId(Block block) {
         Identifier identifier = Registries.BLOCK.getId(block);
         return identifier.withPrefixedPath("chest/");
     }
 
     @Override
     public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
-
-        // Barrels
-        for (Block block : Barrels.MOD_BARRELS.values()) {
-            createBarrel(blockStateModelGenerator, block);
+        for (String kind : new String[]{"composter", "grindstone", "lectern"}) {
+            JsonObject template = VanillaResources.read("models/block/" + kind + ".json").getAsJsonObject();
+            template.remove("textures"); // Each variant supplies the complete texture map.
+            blockStateModelGenerator.modelCollector.accept(blockModelId("variant" + kind), () -> template);
         }
-
-        // Beehives
-        for (Block block : Beehives.MOD_BEEHIVES.values()) {
-            blockStateModelGenerator.registerBeehive(block, TextureMap::sideFrontEnd);
-        }
-
-        // Bookshelves
-        blockStateModelGenerator.registerCubeWithCustomTextures(Bookshelves.ACACIA_BOOKSHELF, Blocks.ACACIA_PLANKS, ModTextureMap::endside);
-        blockStateModelGenerator.registerCubeWithCustomTextures(Bookshelves.BAMBOO_BOOKSHELF, Blocks.BAMBOO_PLANKS, ModTextureMap::endside);
-        blockStateModelGenerator.registerCubeWithCustomTextures(Bookshelves.BIRCH_BOOKSHELF, Blocks.BIRCH_PLANKS, ModTextureMap::endside);
-        blockStateModelGenerator.registerCubeWithCustomTextures(Bookshelves.CHERRY_BOOKSHELF, Blocks.CHERRY_PLANKS, ModTextureMap::endside);
-        blockStateModelGenerator.registerCubeWithCustomTextures(Bookshelves.DARK_OAK_BOOKSHELF, Blocks.DARK_OAK_PLANKS, ModTextureMap::endside);
-        blockStateModelGenerator.registerCubeWithCustomTextures(Bookshelves.JUNGLE_BOOKSHELF, Blocks.JUNGLE_PLANKS, ModTextureMap::endside);
-        blockStateModelGenerator.registerCubeWithCustomTextures(Bookshelves.MANGROVE_BOOKSHELF, Blocks.MANGROVE_PLANKS, ModTextureMap::endside);
-        blockStateModelGenerator.registerCubeWithCustomTextures(Bookshelves.SPRUCE_BOOKSHELF, Blocks.SPRUCE_PLANKS, ModTextureMap::endside);
-        blockStateModelGenerator.registerCubeWithCustomTextures(Bookshelves.CRIMSON_BOOKSHELF, Blocks.CRIMSON_PLANKS, ModTextureMap::endside);
-        blockStateModelGenerator.registerCubeWithCustomTextures(Bookshelves.WARPED_BOOKSHELF, Blocks.WARPED_PLANKS, ModTextureMap::endside);
-
-        // Cartography Tables
-        blockStateModelGenerator.registerCubeWithCustomTextures(CartographyTables.ACACIA_CARTOGRAPHY_TABLE, Blocks.ACACIA_PLANKS, ModTextureMap::threesides);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CartographyTables.BAMBOO_CARTOGRAPHY_TABLE, Blocks.BAMBOO_PLANKS, ModTextureMap::threesides);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CartographyTables.BIRCH_CARTOGRAPHY_TABLE, Blocks.BIRCH_PLANKS, ModTextureMap::threesides);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CartographyTables.CHERRY_CARTOGRAPHY_TABLE, Blocks.CHERRY_PLANKS, ModTextureMap::threesides);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CartographyTables.CRIMSON_CARTOGRAPHY_TABLE, Blocks.CRIMSON_PLANKS, ModTextureMap::threesides);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CartographyTables.SPRUCE_CARTOGRAPHY_TABLE, Blocks.SPRUCE_PLANKS, ModTextureMap::threesides);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CartographyTables.JUNGLE_CARTOGRAPHY_TABLE, Blocks.JUNGLE_PLANKS, ModTextureMap::threesides);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CartographyTables.MANGROVE_CARTOGRAPHY_TABLE, Blocks.MANGROVE_PLANKS, ModTextureMap::threesides);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CartographyTables.OAK_CARTOGRAPHY_TABLE, Blocks.OAK_PLANKS, ModTextureMap::threesides);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CartographyTables.WARPED_CARTOGRAPHY_TABLE, Blocks.WARPED_PLANKS, ModTextureMap::threesides);
-
-        // Chests
-        blockStateModelGenerator.registerBuiltin(VariantChests.ACACIA.getId().withPrefixedPath("block/"), Blocks.ACACIA_PLANKS).includeWithoutItem(Chests.ACACIA_CHEST);
-        blockStateModelGenerator.registerBuiltin(VariantChests.BAMBOO.getId().withPrefixedPath("block/"), Blocks.BAMBOO_PLANKS).includeWithoutItem(Chests.BAMBOO_CHEST);
-        blockStateModelGenerator.registerBuiltin(VariantChests.BIRCH.getId().withPrefixedPath("block/"), Blocks.BIRCH_PLANKS).includeWithoutItem(Chests.BIRCH_CHEST);
-        blockStateModelGenerator.registerBuiltin(VariantChests.CHERRY.getId().withPrefixedPath("block/"), Blocks.CHERRY_PLANKS).includeWithoutItem(Chests.CHERRY_CHEST);
-        blockStateModelGenerator.registerBuiltin(VariantChests.CRIMSON.getId().withPrefixedPath("block/"), Blocks.CRIMSON_PLANKS).includeWithoutItem(Chests.CRIMSON_CHEST);
-        blockStateModelGenerator.registerBuiltin(VariantChests.DARK_OAK.getId().withPrefixedPath("block/"), Blocks.DARK_OAK_PLANKS).includeWithoutItem(Chests.DARK_OAK_CHEST);
-        blockStateModelGenerator.registerBuiltin(VariantChests.JUNGLE.getId().withPrefixedPath("block/"), Blocks.JUNGLE_PLANKS).includeWithoutItem(Chests.JUNGLE_CHEST);
-        blockStateModelGenerator.registerBuiltin(VariantChests.MANGROVE.getId().withPrefixedPath("block/"), Blocks.MANGROVE_PLANKS).includeWithoutItem(Chests.MANGROVE_CHEST);
-        blockStateModelGenerator.registerBuiltin(VariantChests.OAK.getId().withPrefixedPath("block/"), Blocks.OAK_PLANKS).includeWithoutItem(Chests.OAK_CHEST);
-        blockStateModelGenerator.registerBuiltin(VariantChests.SPRUCE.getId().withPrefixedPath("block/"), Blocks.SPRUCE_PLANKS).includeWithoutItem(Chests.SPRUCE_CHEST);
-        blockStateModelGenerator.registerBuiltin(VariantChests.WARPED.getId().withPrefixedPath("block/"), Blocks.WARPED_PLANKS).includeWithoutItem(Chests.WARPED_CHEST);
-
-        // Chiseled Bookshelves
-        //createChiseledBookshelf(blockStateModelGenerator, ChiseledBookshelves.ACACIA_CHISELED_BOOKSHELF);
-        //createChiseledBookshelf(blockStateModelGenerator, ChiseledBookshelves.BAMBOO_CHISELED_BOOKSHELF);
-        //createChiseledBookshelf(blockStateModelGenerator, ChiseledBookshelves.BIRCH_CHISELED_BOOKSHELF);
-        //createChiseledBookshelf(blockStateModelGenerator, ChiseledBookshelves.CHERRY_CHISELED_BOOKSHELF);
-        //createChiseledBookshelf(blockStateModelGenerator, ChiseledBookshelves.CRIMSON_CHISELED_BOOKSHELF);
-        //createChiseledBookshelf(blockStateModelGenerator, ChiseledBookshelves.DARK_OAK_CHISELED_BOOKSHELF);
-        //createChiseledBookshelf(blockStateModelGenerator, ChiseledBookshelves.JUNGLE_CHISELED_BOOKSHELF);
-        //createChiseledBookshelf(blockStateModelGenerator, ChiseledBookshelves.MANGROVE_CHISELED_BOOKSHELF);
-        //createChiseledBookshelf(blockStateModelGenerator, ChiseledBookshelves.SPRUCE_CHISELED_BOOKSHELF);
-        //createChiseledBookshelf(blockStateModelGenerator, ChiseledBookshelves.WARPED_CHISELED_BOOKSHELF);
-
-        // Composters
-        for (Block block : Composters.MOD_COMPOSTERS.values()) {
-            createComposter(blockStateModelGenerator, block);
-        }
-
-        // Crafting Tables
-        blockStateModelGenerator.registerCubeWithCustomTextures(CraftingTables.ACACIA_CRAFTING_TABLE, Blocks.ACACIA_PLANKS, TextureMap::frontSideWithCustomBottom);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CraftingTables.BAMBOO_CRAFTING_TABLE, Blocks.BAMBOO_PLANKS, TextureMap::frontSideWithCustomBottom);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CraftingTables.BIRCH_CRAFTING_TABLE, Blocks.BIRCH_PLANKS, TextureMap::frontSideWithCustomBottom);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CraftingTables.CHERRY_CRAFTING_TABLE, Blocks.CHERRY_PLANKS, TextureMap::frontSideWithCustomBottom);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CraftingTables.DARK_OAK_CRAFTING_TABLE, Blocks.DARK_OAK_PLANKS, TextureMap::frontSideWithCustomBottom);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CraftingTables.JUNGLE_CRAFTING_TABLE, Blocks.JUNGLE_PLANKS, TextureMap::frontSideWithCustomBottom);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CraftingTables.MANGROVE_CRAFTING_TABLE, Blocks.MANGROVE_PLANKS, TextureMap::frontSideWithCustomBottom);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CraftingTables.SPRUCE_CRAFTING_TABLE, Blocks.SPRUCE_PLANKS, TextureMap::frontSideWithCustomBottom);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CraftingTables.CRIMSON_CRAFTING_TABLE, Blocks.CRIMSON_PLANKS, TextureMap::frontSideWithCustomBottom);
-        blockStateModelGenerator.registerCubeWithCustomTextures(CraftingTables.WARPED_CRAFTING_TABLE, Blocks.WARPED_PLANKS, TextureMap::frontSideWithCustomBottom);
-
-        // Fletching Tables
-        blockStateModelGenerator.registerCubeWithCustomTextures(FletchingTables.ACACIA_FLETCHING_TABLE, Blocks.ACACIA_PLANKS, TextureMap::frontTopSide);
-        blockStateModelGenerator.registerCubeWithCustomTextures(FletchingTables.BAMBOO_FLETCHING_TABLE, Blocks.BAMBOO_PLANKS, TextureMap::frontTopSide);
-        blockStateModelGenerator.registerCubeWithCustomTextures(FletchingTables.CHERRY_FLETCHING_TABLE, Blocks.CHERRY_PLANKS, TextureMap::frontTopSide);
-        blockStateModelGenerator.registerCubeWithCustomTextures(FletchingTables.CRIMSON_FLETCHING_TABLE, Blocks.CRIMSON_PLANKS, TextureMap::frontTopSide);
-        blockStateModelGenerator.registerCubeWithCustomTextures(FletchingTables.DARK_OAK_FLETCHING_TABLE, Blocks.DARK_OAK_PLANKS, TextureMap::frontTopSide);
-        blockStateModelGenerator.registerCubeWithCustomTextures(FletchingTables.JUNGLE_FLETCHING_TABLE, Blocks.JUNGLE_PLANKS, TextureMap::frontTopSide);
-        blockStateModelGenerator.registerCubeWithCustomTextures(FletchingTables.MANGROVE_FLETCHING_TABLE, Blocks.MANGROVE_PLANKS, TextureMap::frontTopSide);
-        blockStateModelGenerator.registerCubeWithCustomTextures(FletchingTables.OAK_FLETCHING_TABLE, Blocks.OAK_PLANKS, TextureMap::frontTopSide);
-        blockStateModelGenerator.registerCubeWithCustomTextures(FletchingTables.SPRUCE_FLETCHING_TABLE, Blocks.SPRUCE_PLANKS, TextureMap::frontTopSide);
-        blockStateModelGenerator.registerCubeWithCustomTextures(FletchingTables.WARPED_FLETCHING_TABLE, Blocks.WARPED_PLANKS, TextureMap::frontTopSide);
-
-        // Grindstones
-        createGrindstone(blockStateModelGenerator, Grindstones.ACACIA_GRINDSTONE, Blocks.ACACIA_LOG);
-        createGrindstone(blockStateModelGenerator, Grindstones.BAMBOO_GRINDSTONE, Blocks.BAMBOO_MOSAIC);
-        createGrindstone(blockStateModelGenerator, Grindstones.BIRCH_GRINDSTONE, Blocks.BIRCH_LOG);
-        createGrindstone(blockStateModelGenerator, Grindstones.CHERRY_GRINDSTONE, Blocks.CHERRY_LOG);
-        createGrindstone(blockStateModelGenerator, Grindstones.CRIMSON_GRINDSTONE, Blocks.CRIMSON_STEM);
-        createGrindstone(blockStateModelGenerator, Grindstones.JUNGLE_GRINDSTONE, Blocks.JUNGLE_LOG);
-        createGrindstone(blockStateModelGenerator, Grindstones.MANGROVE_GRINDSTONE, Blocks.MANGROVE_LOG);
-        createGrindstone(blockStateModelGenerator, Grindstones.OAK_GRINDSTONE, Blocks.OAK_LOG);
-        createGrindstone(blockStateModelGenerator, Grindstones.SPRUCE_GRINDSTONE, Blocks.SPRUCE_LOG);
-        createGrindstone(blockStateModelGenerator, Grindstones.WARPED_GRINDSTONE, Blocks.WARPED_STEM);
-
-        // Lecterns
-        createLectern(blockStateModelGenerator, Lecterns.ACACIA_LECTERN, Blocks.ACACIA_PLANKS);
-        createLectern(blockStateModelGenerator, Lecterns.BAMBOO_LECTERN, Blocks.BAMBOO_PLANKS);
-        createLectern(blockStateModelGenerator, Lecterns.BIRCH_LECTERN, Blocks.BIRCH_PLANKS);
-        createLectern(blockStateModelGenerator, Lecterns.CHERRY_LECTERN, Blocks.CHERRY_PLANKS);
-        createLectern(blockStateModelGenerator, Lecterns.CRIMSON_LECTERN, Blocks.CRIMSON_PLANKS);
-        createLectern(blockStateModelGenerator, Lecterns.DARK_OAK_LECTERN, Blocks.DARK_OAK_PLANKS);
-        createLectern(blockStateModelGenerator, Lecterns.JUNGLE_LECTERN, Blocks.JUNGLE_PLANKS);
-        createLectern(blockStateModelGenerator, Lecterns.MANGROVE_LECTERN, Blocks.MANGROVE_PLANKS);
-        createLectern(blockStateModelGenerator, Lecterns.SPRUCE_LECTERN, Blocks.SPRUCE_PLANKS);
-        createLectern(blockStateModelGenerator, Lecterns.WARPED_LECTERN, Blocks.WARPED_PLANKS);
-
-        // Smithing Tables
-        for (Block block : SmithingTables.MOD_SMITHING_TABLES.values()) {
-            createSmithingTable(blockStateModelGenerator, block);
-        }
-
-        // Smokers
-        for (Block block : Smokers.MOD_SMOKERS.values()) {
-            blockStateModelGenerator.registerCooker(block, TexturedModel.ORIENTABLE_WITH_BOTTOM);
+        blockStateModelGenerator.modelCollector.accept(blockModelId("variantchest"), ChestItemModel::generate);
+        Beds.MOD_BEDS.forEach((id, block) -> {
+            var bed = Beds.variant(block);
+            Block planks = Registries.BLOCK.get(Identifier.ofVanilla(bed.wood() + "_planks"));
+            blockStateModelGenerator.registerBuiltin(id.withPrefixedPath("block/"), planks).includeWithoutItem(block);
+            JsonObject item = new JsonObject();
+            item.addProperty("parent", "minecraft:item/template_bed");
+            JsonObject textures = new JsonObject();
+            textures.addProperty("particle", "minecraft:block/" + bed.color().getName() + "_wool");
+            item.add("textures", textures);
+            blockStateModelGenerator.modelCollector.accept(ModelIds.getItemModelId(block.asItem()), () -> item);
+            blockStateModelGenerator.excludeFromSimpleItemModelGeneration(block);
+        });
+        ExtraVariantModels extraModels = new ExtraVariantModels(blockStateModelGenerator);
+        PistonHeads.MOD_PISTON_HEADS.forEach((id, block) -> extraModels.generate(block, id.getPath().replaceFirst("_piston_head$", ""), "piston_head"));
+        for (BlockFamily family : BlockFamily.values()) {
+            family.variants().forEach((id, block) -> {
+                String wood = id.getPath().substring(0, id.getPath().length() - family.path.length() - 1);
+                Block planks = Registries.BLOCK.get(Identifier.ofVanilla(wood + "_planks"));
+                switch (family) {
+                    case BARRELS -> createBarrel(blockStateModelGenerator, block);
+                    case NOTE_BLOCKS -> blockStateModelGenerator.registerSimpleCubeAll(block);
+                    case JUKEBOXES -> blockStateModelGenerator.blockStateCollector.accept(
+                            BlockStateModelGenerator.createSingletonBlockState(block,
+                                    Models.CUBE_TOP.upload(block, TextureMap.of(TextureKey.SIDE, TextureMap.getSubId(block, "_side"))
+                                            .put(TextureKey.TOP, TextureMap.getSubId(block, "_top")), blockStateModelGenerator.modelCollector)));
+                    case BEEHIVES -> blockStateModelGenerator.registerBeehive(block, TextureMap::sideFrontEnd);
+                    case BOOKSHELVES -> blockStateModelGenerator.registerCubeWithCustomTextures(block, planks, ModelGenerator::bookshelfTextures);
+                    case CARTOGRAPHY_TABLES -> blockStateModelGenerator.registerCubeWithCustomTextures(block, planks, ModelGenerator::cartographyTextures);
+                    case CHESTS -> blockStateModelGenerator.registerBuiltin(id.withPrefixedPath("block/"), planks).includeWithoutItem(block);
+                    case CHISELED_BOOKSHELVES -> extraModels.generate(block, wood, family.path);
+                    case COMPOSTERS -> createComposter(blockStateModelGenerator, block);
+                    case CRAFTING_TABLES -> blockStateModelGenerator.registerCubeWithCustomTextures(block, planks, TextureMap::frontSideWithCustomBottom);
+                    case FLETCHING_TABLES -> blockStateModelGenerator.registerCubeWithCustomTextures(block, planks, TextureMap::frontTopSide);
+                    case GRINDSTONES -> createGrindstone(blockStateModelGenerator, block, wood);
+                    case LECTERNS -> createLectern(blockStateModelGenerator, block, planks);
+                    case SMITHING_TABLES -> createSmithingTable(blockStateModelGenerator, block);
+                    case SMOKERS -> blockStateModelGenerator.registerCooker(block, TexturedModel.ORIENTABLE_WITH_BOTTOM);
+                    case CRAFTERS, LOOMS, PISTONS, STICKY_PISTONS -> extraModels.generate(block, wood, family.path);
+                }
+            });
         }
     }
-
     @Override
     public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        createChestItem(itemModelGenerator, Chests.ACACIA_CHEST);
-        createChestItem(itemModelGenerator, Chests.BAMBOO_CHEST);
-        createChestItem(itemModelGenerator, Chests.BIRCH_CHEST);
-        createChestItem(itemModelGenerator, Chests.CHERRY_CHEST);
-        createChestItem(itemModelGenerator, Chests.CRIMSON_CHEST);
-        createChestItem(itemModelGenerator, Chests.DARK_OAK_CHEST);
-        createChestItem(itemModelGenerator, Chests.JUNGLE_CHEST);
-        createChestItem(itemModelGenerator, Chests.MANGROVE_CHEST);
-        createChestItem(itemModelGenerator, Chests.OAK_CHEST);
-        createChestItem(itemModelGenerator, Chests.SPRUCE_CHEST);
-        createChestItem(itemModelGenerator, Chests.WARPED_CHEST);
+        Chests.MOD_CHESTS.values().forEach(block -> createChestItem(itemModelGenerator, block));
     }
 
-    public void createBarrel(BlockStateModelGenerator blockStateModelGenerator, Block block) {
+    private void createBarrel(BlockStateModelGenerator blockStateModelGenerator, Block block) {
         Identifier identifier = TextureMap.getSubId(block, "_top_open");
-        Identifier modelLocation = Identifier.of(identifier.getNamespace(), "block/");
-        (new TextureMap()).put(TextureKey.PARTICLE, modelLocation).put(TextureKey.TOP, modelLocation)
-                .put(TextureKey.BOTTOM, modelLocation)
-                .put(TextureKey.SIDE, modelLocation);
-        blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(blockStateModelGenerator.createUpDefaultFacingVariantMap())
+blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block).coordinate(blockStateModelGenerator.createUpDefaultFacingVariantMap())
                 .coordinate(BlockStateVariantMap.create(Properties.OPEN).register(false, BlockStateVariant.create()
                         .put(VariantSettings.MODEL, TexturedModel.CUBE_BOTTOM_TOP.upload(block, blockStateModelGenerator.modelCollector))).register(true, BlockStateVariant.create()
                         .put(VariantSettings.MODEL, TexturedModel.CUBE_BOTTOM_TOP.get(block).textures(textureMap -> textureMap
                                 .put(TextureKey.TOP, identifier)).upload(block, "_open", blockStateModelGenerator.modelCollector)))));
     }
 
-    public final void createComposter(BlockStateModelGenerator blockStateModelGenerator, Block block) {
+    private void createComposter(BlockStateModelGenerator blockStateModelGenerator, Block block) {
         TextureMap textureMap = TextureMap.of(
                         TextureKey.TOP, TextureMap.getSubId(block, "_top"))
                 .put(TextureKey.BOTTOM, TextureMap.getSubId(block, "_bottom"))
                 .put(TextureKey.INSIDE, TextureMap.getSubId(block, "_bottom"))
                 .put(TextureKey.PARTICLE, TextureMap.getSubId(block, "_side"))
                 .put(TextureKey.SIDE, TextureMap.getSubId(block, "_side"));
-        ModModel.COMPOSTER.upload(block, textureMap, blockStateModelGenerator.modelCollector);
+        COMPOSTER_MODEL.upload(block, textureMap, blockStateModelGenerator.modelCollector);
         blockStateModelGenerator.blockStateCollector.accept(MultipartBlockStateSupplier.create(block).with(BlockStateVariant.create()
                 .put(VariantSettings.MODEL, TextureMap.getId(block))).with(When.create().set(Properties.LEVEL_8, 1), BlockStateVariant.create()
                 .put(VariantSettings.MODEL, TextureMap.getSubId(Blocks.COMPOSTER, "_contents1"))).with(When.create().set(Properties.LEVEL_8, 2), BlockStateVariant.create()
@@ -205,14 +133,19 @@ public class ModelGenerator extends FabricModelProvider {
                 .put(VariantSettings.MODEL, TextureMap.getSubId(Blocks.COMPOSTER, "_contents_ready"))));
     }
 
-    public final void createGrindstone(BlockStateModelGenerator blockStateModelGenerator, Block block, Block log) {
+    private void createGrindstone(BlockStateModelGenerator blockStateModelGenerator, Block block, String wood) {
+        String leg = switch (wood) {
+            case "crimson", "warped" -> wood + "_stem";
+            case "bamboo" -> "bamboo_block";
+            default -> wood + "_log";
+        };
         TextureMap textureMap = TextureMap.of(
-                        ModTextureKey.PIVOT, TextureMap.getSubId(block, "_pivot"))
-                .put(ModTextureKey.ROUND, getMCBlockId("minecraft:block/grindstone_round"))
+                        PIVOT_TEXTURE, TextureMap.getSubId(block, "_pivot"))
+                .put(ROUND_TEXTURE, getMCBlockId("minecraft:block/grindstone_round"))
                 .put(TextureKey.SIDE, getMCBlockId("minecraft:block/grindstone_side"))
                 .put(TextureKey.PARTICLE, getMCBlockId("minecraft:block/grindstone_side"))
-                .put(ModTextureKey.LEG, TextureMap.getId(log));
-        ModModel.GRINDSTONE.upload(block, textureMap, blockStateModelGenerator.modelCollector);
+                .put(LEG_TEXTURE, Identifier.ofVanilla("block/" + leg));
+        GRINDSTONE_MODEL.upload(block, textureMap, blockStateModelGenerator.modelCollector);
         blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block, BlockStateVariant.create()
                 .put(VariantSettings.MODEL, ModelIds.getBlockModelId(block))).coordinate(BlockStateVariantMap.create(Properties.BLOCK_FACE, Properties.HORIZONTAL_FACING).register(BlockFace.FLOOR, Direction.NORTH, BlockStateVariant.create()).register(BlockFace.FLOOR, Direction.EAST, BlockStateVariant.create()
                 .put(VariantSettings.Y, VariantSettings.Rotation.R90)).register(BlockFace.FLOOR, Direction.SOUTH, BlockStateVariant.create()
@@ -231,20 +164,20 @@ public class ModelGenerator extends FabricModelProvider {
                 .put(VariantSettings.X, VariantSettings.Rotation.R180).put(VariantSettings.Y, VariantSettings.Rotation.R270))));
     }
 
-    public final void createLectern(BlockStateModelGenerator blockStateModelGenerator, Block block, Block plank) {
+    private void createLectern(BlockStateModelGenerator blockStateModelGenerator, Block block, Block plank) {
         TextureMap textureMap = TextureMap.of(
                         TextureKey.TOP, TextureMap.getSubId(block, "_top"))
                 .put(TextureKey.BOTTOM, TextureMap.getId(plank))
-                .put(ModTextureKey.BASE, TextureMap.getSubId(block, "_base"))
+                .put(BASE_TEXTURE, TextureMap.getSubId(block, "_base"))
                 .put(TextureKey.PARTICLE, TextureMap.getSubId(block, "_sides"))
                 .put(TextureKey.FRONT, TextureMap.getSubId(block, "_front"))
-                .put(ModTextureKey.SIDES, TextureMap.getSubId(block, "_sides"));
-        ModModel.LECTERN.upload(block, textureMap, blockStateModelGenerator.modelCollector);
+                .put(SIDES_TEXTURE, TextureMap.getSubId(block, "_sides"));
+        LECTERN_MODEL.upload(block, textureMap, blockStateModelGenerator.modelCollector);
         blockStateModelGenerator.blockStateCollector.accept(VariantsBlockStateSupplier.create(block, BlockStateVariant.create()
                 .put(VariantSettings.MODEL, ModelIds.getBlockModelId(block))).coordinate(BlockStateModelGenerator.createNorthDefaultHorizontalRotationStates()));
     }
 
-    public final void createSmithingTable(BlockStateModelGenerator blockStateModelGenerator, Block block) {
+    private void createSmithingTable(BlockStateModelGenerator blockStateModelGenerator, Block block) {
         TextureMap textureMap = new TextureMap().put(TextureKey.PARTICLE, TextureMap.getSubId(block, "_front"))
                 .put(TextureKey.DOWN, TextureMap.getSubId(block, "_bottom"))
                 .put(TextureKey.UP, TextureMap.getSubId(Blocks.SMITHING_TABLE, "_top"))
@@ -255,8 +188,32 @@ public class ModelGenerator extends FabricModelProvider {
         blockStateModelGenerator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(block, Models.CUBE.upload(block, textureMap, blockStateModelGenerator.modelCollector)));
     }
 
-    public final void createChestItem(ItemModelGenerator itemModelGenerator, Block block) {
-        TextureMap textureMap = new TextureMap().put(ModTextureKey.CHEST, getId(block));
-        ModModel.CHEST.upload(ModelIds.getItemModelId(block.asItem()), textureMap, itemModelGenerator.writer);
+    private void createChestItem(ItemModelGenerator itemModelGenerator, Block block) {
+        TextureMap textureMap = new TextureMap().put(CHEST_TEXTURE, getId(block));
+        CHEST_MODEL.upload(ModelIds.getItemModelId(block.asItem()), textureMap, itemModelGenerator.writer);
     }
+    // Texture map used in datagen for the Cartography Table models
+    private static TextureMap cartographyTextures(Block frontTopSideBlock, Block downBlock) {
+        return (new TextureMap())
+                .put(TextureKey.PARTICLE, TextureMap.getSubId(frontTopSideBlock, "_side3"))
+                .put(TextureKey.DOWN, TextureMap.getId(downBlock))
+                .put(TextureKey.UP, TextureMap.getSubId(frontTopSideBlock, "_top"))
+                .put(TextureKey.NORTH, TextureMap.getSubId(frontTopSideBlock, "_side3"))
+                .put(TextureKey.SOUTH, TextureMap.getSubId(frontTopSideBlock, "_side1"))
+                .put(TextureKey.EAST, TextureMap.getSubId(frontTopSideBlock, "_side3"))
+                .put(TextureKey.WEST, TextureMap.getSubId(frontTopSideBlock, "_side2"));
+    }
+
+    // Texture map used in datagen for the Bookshelf models
+    private static TextureMap bookshelfTextures(Block frontTopSideBlock, Block endBlock) {
+        return (new TextureMap())
+                .put(TextureKey.PARTICLE, TextureMap.getId(frontTopSideBlock))
+                .put(TextureKey.DOWN, TextureMap.getId(endBlock))
+                .put(TextureKey.UP, TextureMap.getId(endBlock))
+                .put(TextureKey.NORTH, TextureMap.getId(frontTopSideBlock))
+                .put(TextureKey.SOUTH, TextureMap.getId(frontTopSideBlock))
+                .put(TextureKey.EAST, TextureMap.getId(frontTopSideBlock))
+                .put(TextureKey.WEST, TextureMap.getId(frontTopSideBlock));
+    }
+
 }

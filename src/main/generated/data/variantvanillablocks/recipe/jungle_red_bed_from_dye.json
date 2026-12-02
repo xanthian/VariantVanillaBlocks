@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "jungle_bed",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:jungle_white_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_orange_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_light_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_light_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_cyan_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_purple_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_brown_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_green_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_black_bed"
+      }
+    ],
+    {
+      "item": "minecraft:red_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:jungle_red_bed"
+  }
+}

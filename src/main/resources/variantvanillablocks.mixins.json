@@ -2,14 +2,25 @@
   "required": true,
   "package": "net.xanthian.variantvanillablocks.mixin",
   "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BedBlockEntityRendererMixin",
+    "ChestBlockEntityRendererMixin",
+    "PistonBlockEntityRendererMixin"
+  ],
   "mixins": [
-    "BlockEntityTypeMixin",
-    "CartographyTableScreenHandlerMixin",
-    "CraftingScreenHandlerMixin",
+    "AllayEntityMixin",
+    "JukeboxPlayableComponentMixin",
+    "ParrotEntityMixin",
+    "AllayBrainMixin",
+    "CatSitOnBlockGoalMixin",
     "FarmerWorkTaskMixin",
-    "GrindstoneScreenHandlerMixin",
+    "PistonBlockEntityMixin",
+    "PistonBlockMixin",
+    "PistonHeadBlockMixin",
     "PointOfInterestTypesAccessor",
-    "SmithingTableScreenHandlerMixin"
+    "ScreenHandlerMixin",
+    "ShapedRecipeMixin",
+    "SmithingScreenHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

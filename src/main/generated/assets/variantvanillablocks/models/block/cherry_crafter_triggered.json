@@ -1,0 +1,9 @@
+{
+  "parent": "variantvanillablocks:block/cherry_crafter",
+  "textures": {
+    "east": "variantvanillablocks:block/cherry_crafter_east_triggered",
+    "south": "variantvanillablocks:block/cherry_crafter_south_triggered",
+    "top": "variantvanillablocks:block/cherry_crafter_top_triggered",
+    "west": "variantvanillablocks:block/cherry_crafter_west_triggered"
+  }
+}

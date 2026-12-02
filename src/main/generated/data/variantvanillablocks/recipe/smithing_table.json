@@ -2,9 +2,38 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "variantvanillablocks:smithing_tables"
-    }
+    [
+      {
+        "item": "variantvanillablocks:acacia_smithing_table"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_smithing_table"
+      },
+      {
+        "item": "variantvanillablocks:birch_smithing_table"
+      },
+      {
+        "item": "variantvanillablocks:cherry_smithing_table"
+      },
+      {
+        "item": "variantvanillablocks:crimson_smithing_table"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_smithing_table"
+      },
+      {
+        "item": "variantvanillablocks:jungle_smithing_table"
+      },
+      {
+        "item": "variantvanillablocks:oak_smithing_table"
+      },
+      {
+        "item": "variantvanillablocks:spruce_smithing_table"
+      },
+      {
+        "item": "variantvanillablocks:warped_smithing_table"
+      }
+    ]
   ],
   "result": {
     "count": 1,

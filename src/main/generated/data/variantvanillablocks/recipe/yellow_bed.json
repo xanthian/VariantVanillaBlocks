@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:spruce_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:birch_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:jungle_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:acacia_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:dark_oak_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:mangrove_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:cherry_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:bamboo_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:warped_yellow_bed"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:yellow_bed"
+  }
+}

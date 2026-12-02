@@ -1,0 +1,61 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "crimson_bed",
+  "ingredients": [
+    [
+      {
+        "item": "variantvanillablocks:crimson_white_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_orange_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_magenta_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_light_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_yellow_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_lime_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_pink_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_light_gray_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_cyan_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_blue_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_brown_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_green_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_red_bed"
+      },
+      {
+        "item": "variantvanillablocks:crimson_black_bed"
+      }
+    ],
+    {
+      "item": "minecraft:purple_dye"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "variantvanillablocks:crimson_purple_bed"
+  }
+}

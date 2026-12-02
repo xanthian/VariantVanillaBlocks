@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_piston": {
+      "conditions": {
+        "items": [
+          {
+            "items": "variantvanillablocks:warped_piston"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "variantvanillablocks:warped_sticky_piston"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_piston"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "variantvanillablocks:warped_sticky_piston"
+    ]
+  }
+}

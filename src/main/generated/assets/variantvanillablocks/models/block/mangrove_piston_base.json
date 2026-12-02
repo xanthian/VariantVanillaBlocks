@@ -1,0 +1,8 @@
+{
+  "parent": "variantvanillablocks:block/mangrove_piston_extended",
+  "textures": {
+    "bottom": "variantvanillablocks:block/mangrove_piston_bottom",
+    "inside": "variantvanillablocks:block/mangrove_piston_inner",
+    "side": "variantvanillablocks:block/mangrove_piston_side"
+  }
+}

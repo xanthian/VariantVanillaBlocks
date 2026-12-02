@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:chiseled_bookshelf"
+        "recipe": "variantvanillablocks:chiseled_bookshelf"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
@@ -11,7 +11,7 @@
       "conditions": {
         "items": [
           {
-            "items": "minecraft:chiseled_bookshelf"
+            "items": "#variantvanillablocks:chiseled_bookshelves"
           }
         ]
       },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "minecraft:chiseled_bookshelf"
+      "variantvanillablocks:chiseled_bookshelf"
     ]
   }
 }

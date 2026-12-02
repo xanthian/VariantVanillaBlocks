@@ -1,0 +1,8 @@
+{
+  "parent": "variantvanillablocks:block/acacia_piston_extended",
+  "textures": {
+    "bottom": "variantvanillablocks:block/acacia_piston_bottom",
+    "inside": "variantvanillablocks:block/acacia_piston_inner",
+    "side": "variantvanillablocks:block/acacia_piston_side"
+  }
+}

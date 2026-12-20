@@ -1,14 +1,12 @@
 package net.xanthian.variantvanillablocks.block.custom;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockState;
 import net.xanthian.variantvanillablocks.entity.EntityInitialise;
 import net.xanthian.variantvanillablocks.entity.VariantChestBlockEntity;
 
+import java.util.Locale;
 
 public enum VariantChests {
-
     ACACIA,
     BAMBOO,
     BIRCH,
@@ -17,26 +15,17 @@ public enum VariantChests {
     DARK_OAK,
     JUNGLE,
     MANGROVE,
+    OAK,
     SPRUCE,
-    WARPED,
-    ;
+    WARPED;
 
-    public BlockEntityType<? extends VariantChestBlockEntity> getBlockEntityType() {
-        return switch (this) {
-            case ACACIA -> EntityInitialise.ACACIA_CHEST.get();
-            case BAMBOO -> EntityInitialise.BAMBOO_CHEST.get();
-            case BIRCH -> EntityInitialise.BIRCH_CHEST.get();
-            case CHERRY -> EntityInitialise.CHERRY_CHEST.get();
-            case CRIMSON -> EntityInitialise.CRIMSON_CHEST.get();
-            case DARK_OAK -> EntityInitialise.DARK_OAK_CHEST.get();
-            case JUNGLE -> EntityInitialise.JUNGLE_CHEST.get();
-            case MANGROVE -> EntityInitialise.MANGROVE_CHEST.get();
-            case SPRUCE -> EntityInitialise.SPRUCE_CHEST.get();
-            case WARPED -> EntityInitialise.WARPED_CHEST.get();
-        };
+    private final String wood = name().toLowerCase(Locale.ROOT);
+
+    public String wood() {
+        return wood;
     }
 
-    public VariantChestBlockEntity getBlockEntity(BlockPos pos, BlockState state) {
-        return new VariantChestBlockEntity(pos, state, this);
+    public BlockEntityType<VariantChestBlockEntity> getBlockEntityType() {
+        return EntityInitialise.CHESTS.get(this).get();
     }
 }

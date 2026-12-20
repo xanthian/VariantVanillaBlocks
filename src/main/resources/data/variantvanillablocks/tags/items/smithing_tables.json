@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:smithing_table",
     "variantvanillablocks:acacia_smithing_table",
     "variantvanillablocks:bamboo_smithing_table",
     "variantvanillablocks:birch_smithing_table",

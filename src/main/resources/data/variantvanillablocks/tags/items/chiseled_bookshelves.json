@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:chiseled_bookshelf",
     "variantvanillablocks:acacia_chiseled_bookshelf",
     "variantvanillablocks:bamboo_chiseled_bookshelf",
     "variantvanillablocks:birch_chiseled_bookshelf",

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "variantvanillablocks:block/jungle_piston_bottom",
+    "side": "variantvanillablocks:block/jungle_piston_side",
+    "top": "variantvanillablocks:block/jungle_piston_top"
+  }
+}

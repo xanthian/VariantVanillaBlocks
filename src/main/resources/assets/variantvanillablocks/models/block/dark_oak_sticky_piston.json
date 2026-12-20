@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_piston",
+  "textures": {
+    "bottom": "variantvanillablocks:block/dark_oak_piston_bottom",
+    "platform": "variantvanillablocks:block/dark_oak_piston_top_sticky",
+    "side": "variantvanillablocks:block/dark_oak_piston_side"
+  }
+}

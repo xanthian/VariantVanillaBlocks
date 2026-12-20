@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:lectern",
     "variantvanillablocks:acacia_lectern",
     "variantvanillablocks:bamboo_lectern",
     "variantvanillablocks:birch_lectern",

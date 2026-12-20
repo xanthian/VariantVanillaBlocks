@@ -22,14 +22,13 @@
   },
   "requirements": [
     [
-      "has_dark_oak_planks",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_dark_oak_planks"
     ]
   ],
   "rewards": {
     "recipes": [
       "variantvanillablocks:dark_oak_crafting_table"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

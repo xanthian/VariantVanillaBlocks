@@ -1,59 +1,39 @@
 package net.xanthian.variantvanillablocks.block;
 
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChiseledBookShelfBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import net.xanthian.variantvanillablocks.Initialise;
-import net.xanthian.variantvanillablocks.item.ModItems;
-import org.jetbrains.annotations.Nullable;
 
-import java.util.function.Supplier;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-public class ChiseledBookshelves {
+public final class ChiseledBookshelves {
 
-    public static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, Initialise.MOD_ID);
-    public static final RegistryObject<Block> ACACIA_CHISELED_BOOKSHELF = register("acacia_chiseled_bookshelf",
-            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.ACACIA_PLANKS)), 300);
-    public static final RegistryObject<Block> BAMBOO_CHISELED_BOOKSHELF = register("bamboo_chiseled_bookshelf",
-            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.BAMBOO_PLANKS)), 300);
-    public static final RegistryObject<Block> BIRCH_CHISELED_BOOKSHELF = register("birch_chiseled_bookshelf",
-            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.BIRCH_PLANKS)), 300);
-    public static final RegistryObject<Block> CHERRY_CHISELED_BOOKSHELF = register("cherry_chiseled_bookshelf",
-            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.CHERRY_PLANKS)), 300);
-    public static final RegistryObject<Block> CRIMSON_CHISELED_BOOKSHELF = register("crimson_chiseled_bookshelf",
-            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_PLANKS)), 0);
-    public static final RegistryObject<Block> DARK_OAK_CHISELED_BOOKSHELF = register("dark_oak_chiseled_bookshelf",
-            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.DARK_OAK_PLANKS)), 300);
-    public static final RegistryObject<Block> JUNGLE_CHISELED_BOOKSHELF = register("jungle_chiseled_bookshelf",
-            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.JUNGLE_PLANKS)), 300);
-    public static final RegistryObject<Block> MANGROVE_CHISELED_BOOKSHELF = register("mangrove_chiseled_bookshelf",
-            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.MANGROVE_PLANKS)), 300);
-    public static final RegistryObject<Block> SPRUCE_CHISELED_BOOKSHELF = register("spruce_chiseled_bookshelf",
-            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_PLANKS)), 300);
-    public static final RegistryObject<Block> WARPED_CHISELED_BOOKSHELF = register("warped_chiseled_bookshelf",
-            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.WARPED_PLANKS)), 0);
+    /** Registered variants, keyed by wood name. */
+    public static final Map<String, RegistryObject<Block>> VARIANTS = new LinkedHashMap<>();
 
-    private static <T extends Block> RegistryObject<T> register(String name, Supplier<T> block, int burnTime) {
-        RegistryObject<T> toReturn = BLOCKS.register(name, block);
-        registerItem(name, toReturn, burnTime);
-        return toReturn;
+    public static final RegistryObject<Block> ACACIA_CHISELED_BOOKSHELF = register("acacia");
+    public static final RegistryObject<Block> BAMBOO_CHISELED_BOOKSHELF = register("bamboo");
+    public static final RegistryObject<Block> BIRCH_CHISELED_BOOKSHELF = register("birch");
+    public static final RegistryObject<Block> CHERRY_CHISELED_BOOKSHELF = register("cherry");
+    public static final RegistryObject<Block> CRIMSON_CHISELED_BOOKSHELF = register("crimson");
+    public static final RegistryObject<Block> DARK_OAK_CHISELED_BOOKSHELF = register("dark_oak");
+    public static final RegistryObject<Block> JUNGLE_CHISELED_BOOKSHELF = register("jungle");
+    public static final RegistryObject<Block> MANGROVE_CHISELED_BOOKSHELF = register("mangrove");
+    // Vanilla Chiseled Bookshelf is made from Oak
+    public static final RegistryObject<Block> SPRUCE_CHISELED_BOOKSHELF = register("spruce");
+    public static final RegistryObject<Block> WARPED_CHISELED_BOOKSHELF = register("warped");
+
+    private ChiseledBookshelves() {
     }
 
-    private static <T extends Block> RegistryObject<BlockItem> registerItem(String name, RegistryObject<T> block, int burnTime) {
-        return ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()) {
-            @Override
-            public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-                return burnTime;
-            }
-        });
+    private static RegistryObject<Block> register(String wood) {
+        return BlockRegistration.register(VARIANTS, wood, "chiseled_bookshelf", 300,
+                () -> new ChiseledBookShelfBlock(BlockRegistration.properties(Blocks.CHISELED_BOOKSHELF, wood)));
+    }
+
+    /** Loads this class so its blocks are queued for registration. */
+    public static void init() {
     }
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_piston_head",
+  "textures": {
+    "platform": "variantvanillablocks:block/crimson_piston_top",
+    "side": "variantvanillablocks:block/crimson_piston_side",
+    "unsticky": "variantvanillablocks:block/crimson_piston_top"
+  }
+}

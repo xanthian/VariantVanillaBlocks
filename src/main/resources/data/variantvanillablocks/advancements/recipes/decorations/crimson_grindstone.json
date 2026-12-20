@@ -1,4 +1,13 @@
 {
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "vsas"
+      }
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_blackstone_slab": {
@@ -22,14 +31,13 @@
   },
   "requirements": [
     [
-      "has_blackstone_slab",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_blackstone_slab"
     ]
   ],
   "rewards": {
     "recipes": [
       "minecraft:crimson_grindstone"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

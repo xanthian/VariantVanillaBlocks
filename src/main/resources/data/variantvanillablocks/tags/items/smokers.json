@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:smoker",
     "variantvanillablocks:acacia_smoker",
     "variantvanillablocks:bamboo_smoker",
     "variantvanillablocks:birch_smoker",

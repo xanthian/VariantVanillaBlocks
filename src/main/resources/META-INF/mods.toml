@@ -62,3 +62,17 @@ mandatory=true
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
+# Optional: its module for our blocks must be registered after it has loaded
+[[dependencies.${mod_id}]]
+modId="everycomp"
+mandatory=false
+versionRange="[1.20-2.9.30,)"
+ordering="AFTER"
+side="BOTH"
+# Optional: our grindstone recipes step aside for its own
+[[dependencies.${mod_id}]]
+modId="vsas"
+mandatory=false
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"

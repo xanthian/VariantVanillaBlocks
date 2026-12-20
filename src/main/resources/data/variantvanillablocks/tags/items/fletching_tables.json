@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:fletching_table",
     "variantvanillablocks:acacia_fletching_table",
     "variantvanillablocks:bamboo_fletching_table",
     "variantvanillablocks:cherry_fletching_table",

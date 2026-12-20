@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "birch_bed",
+  "key": {
+    "P": {
+      "item": "minecraft:birch_planks"
+    },
+    "W": {
+      "item": "minecraft:cyan_wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "PPP"
+  ],
+  "result": {
+    "item": "variantvanillablocks:birch_cyan_bed"
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:chest",
     "variantvanillablocks:acacia_chest",
     "variantvanillablocks:bamboo_chest",
     "variantvanillablocks:birch_chest",
@@ -9,6 +9,7 @@
     "variantvanillablocks:dark_oak_chest",
     "variantvanillablocks:jungle_chest",
     "variantvanillablocks:mangrove_chest",
+    "variantvanillablocks:oak_chest",
     "variantvanillablocks:spruce_chest",
     "variantvanillablocks:warped_chest"
   ]

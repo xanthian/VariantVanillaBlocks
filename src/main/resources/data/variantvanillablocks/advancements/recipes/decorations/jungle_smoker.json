@@ -22,14 +22,13 @@
   },
   "requirements": [
     [
-      "has_furnace",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_furnace"
     ]
   ],
   "rewards": {
     "recipes": [
       "variantvanillablocks:jungle_smoker"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

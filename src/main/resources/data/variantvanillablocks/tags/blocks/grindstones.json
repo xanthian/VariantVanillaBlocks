@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:grindstone",
     "variantvanillablocks:acacia_grindstone",
     "variantvanillablocks:bamboo_grindstone",
     "variantvanillablocks:birch_grindstone",

@@ -15,21 +15,20 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "variantchests:chest_minecart"
+        "recipe": "variantvanillablocks:chest_minecart"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_minecart",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_minecart"
     ]
   ],
   "rewards": {
     "recipes": [
-      "variantchests:chest_minecart"
+      "variantvanillablocks:chest_minecart"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

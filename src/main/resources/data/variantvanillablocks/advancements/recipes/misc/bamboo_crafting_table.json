@@ -22,14 +22,13 @@
   },
   "requirements": [
     [
-      "has_bamboo_planks",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_bamboo_planks"
     ]
   ],
   "rewards": {
     "recipes": [
       "variantvanillablocks:bamboo_crafting_table"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

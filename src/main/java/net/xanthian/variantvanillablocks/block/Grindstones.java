@@ -1,51 +1,39 @@
 package net.xanthian.variantvanillablocks.block;
 
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GrindstoneBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import net.xanthian.variantvanillablocks.Initialise;
-import net.xanthian.variantvanillablocks.item.ModItems;
 
-import java.util.function.Supplier;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-public class Grindstones {
+public final class Grindstones {
 
-    public static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, Initialise.MOD_ID);
-    public static final RegistryObject<Block> ACACIA_GRINDSTONE = registerBlock("acacia_grindstone",
-            () -> new GrindstoneBlock(BlockBehaviour.Properties.copy(Blocks.ACACIA_PLANKS)));
-    public static final RegistryObject<Block> BAMBOO_GRINDSTONE = registerBlock("bamboo_grindstone",
-            () -> new GrindstoneBlock(BlockBehaviour.Properties.copy(Blocks.BAMBOO_PLANKS)));
-    public static final RegistryObject<Block> BIRCH_GRINDSTONE = registerBlock("birch_grindstone",
-            () -> new GrindstoneBlock(BlockBehaviour.Properties.copy(Blocks.BIRCH_PLANKS)));
-    public static final RegistryObject<Block> CHERRY_GRINDSTONE = registerBlock("cherry_grindstone",
-            () -> new GrindstoneBlock(BlockBehaviour.Properties.copy(Blocks.CHERRY_PLANKS)));
-    public static final RegistryObject<Block> CRIMSON_GRINDSTONE = registerBlock("crimson_grindstone",
-            () -> new GrindstoneBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_PLANKS)));
-    public static final RegistryObject<Block> JUNGLE_GRINDSTONE = registerBlock("jungle_grindstone",
-            () -> new GrindstoneBlock(BlockBehaviour.Properties.copy(Blocks.JUNGLE_PLANKS)));
-    public static final RegistryObject<Block> MANGROVE_GRINDSTONE = registerBlock("mangrove_grindstone",
-            () -> new GrindstoneBlock(BlockBehaviour.Properties.copy(Blocks.MANGROVE_PLANKS)));
-    public static final RegistryObject<Block> OAK_GRINDSTONE = registerBlock("oak_grindstone",
-            () -> new GrindstoneBlock(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
-    public static final RegistryObject<Block> SPRUCE_GRINDSTONE = registerBlock("spruce_grindstone",
-            () -> new GrindstoneBlock(BlockBehaviour.Properties.copy(Blocks.SPRUCE_PLANKS)));
-    public static final RegistryObject<Block> WARPED_GRINDSTONE = registerBlock("warped_grindstone",
-            () -> new GrindstoneBlock(BlockBehaviour.Properties.copy(Blocks.WARPED_PLANKS)));
+    /** Registered variants, keyed by wood name. */
+    public static final Map<String, RegistryObject<Block>> VARIANTS = new LinkedHashMap<>();
 
-    private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
-        RegistryObject<T> toReturn = BLOCKS.register(name, block);
-        registerBlockItem(name, toReturn);
-        return toReturn;
+    public static final RegistryObject<Block> ACACIA_GRINDSTONE = register("acacia");
+    public static final RegistryObject<Block> BAMBOO_GRINDSTONE = register("bamboo");
+    public static final RegistryObject<Block> BIRCH_GRINDSTONE = register("birch");
+    public static final RegistryObject<Block> CHERRY_GRINDSTONE = register("cherry");
+    public static final RegistryObject<Block> CRIMSON_GRINDSTONE = register("crimson");
+    // Vanilla Grindstone is made from Dark Oak
+    public static final RegistryObject<Block> JUNGLE_GRINDSTONE = register("jungle");
+    public static final RegistryObject<Block> MANGROVE_GRINDSTONE = register("mangrove");
+    public static final RegistryObject<Block> OAK_GRINDSTONE = register("oak");
+    public static final RegistryObject<Block> SPRUCE_GRINDSTONE = register("spruce");
+    public static final RegistryObject<Block> WARPED_GRINDSTONE = register("warped");
+
+    private Grindstones() {
     }
 
-    private static <T extends Block> RegistryObject<BlockItem> registerBlockItem(String name, RegistryObject<T> block) {
-        return ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+    private static RegistryObject<Block> register(String wood) {
+        return BlockRegistration.register(VARIANTS, wood, "grindstone", -1,
+                () -> new GrindstoneBlock(BlockRegistration.properties(Blocks.GRINDSTONE, wood)));
+    }
+
+    /** Loads this class so its blocks are queued for registration. */
+    public static void init() {
     }
 }

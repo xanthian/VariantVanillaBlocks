@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "mangrove_bed",
+  "key": {
+    "P": {
+      "item": "minecraft:mangrove_planks"
+    },
+    "W": {
+      "item": "minecraft:orange_wool"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "PPP"
+  ],
+  "result": {
+    "item": "variantvanillablocks:mangrove_orange_bed"
+  }
+}

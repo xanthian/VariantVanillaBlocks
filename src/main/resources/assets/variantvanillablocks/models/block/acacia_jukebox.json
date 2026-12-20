@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_top",
+  "textures": {
+    "side": "variantvanillablocks:block/acacia_jukebox_side",
+    "top": "variantvanillablocks:block/acacia_jukebox_top"
+  }
+}

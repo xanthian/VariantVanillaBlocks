@@ -4,8 +4,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.item.WritableBookItem;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.xanthian.variantvanillablocks.block.BlockFamily;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class WritableBookItemMixin {
 
     @WrapOperation(method = "useOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/world/level/block/Block;)Z"))
-    boolean variantvanillablocks$customLecternBlockforWritableBook(BlockState state, Block block, Operation<Boolean> original) {
-        return original.call(state, block) || state.getBlock() instanceof LecternBlock;
+    private boolean variantvanillablocks$lectern(BlockState state, Block block, Operation<Boolean> original) {
+        return original.call(state, block) || BlockFamily.isVariant(state, block);
     }
 }

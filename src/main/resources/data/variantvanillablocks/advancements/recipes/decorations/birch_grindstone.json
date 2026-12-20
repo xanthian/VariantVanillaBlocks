@@ -1,4 +1,13 @@
 {
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "vsas"
+      }
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_stone_slab": {
@@ -22,14 +31,13 @@
   },
   "requirements": [
     [
-      "has_stone_slab",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_stone_slab"
     ]
   ],
   "rewards": {
     "recipes": [
       "minecraft:birch_grindstone"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

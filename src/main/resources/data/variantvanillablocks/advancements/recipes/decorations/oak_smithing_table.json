@@ -22,14 +22,13 @@
   },
   "requirements": [
     [
-      "has_iron_ingot",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_iron_ingot"
     ]
   ],
   "rewards": {
     "recipes": [
       "minecraft:oak_smithing_table"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

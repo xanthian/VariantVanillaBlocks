@@ -22,14 +22,13 @@
   },
   "requirements": [
     [
-      "has_jungle_slab",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_jungle_slab"
     ]
   ],
   "rewards": {
     "recipes": [
       "minecraft:jungle_composter"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

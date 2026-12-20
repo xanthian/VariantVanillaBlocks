@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_piston_head",
+  "textures": {
+    "platform": "variantvanillablocks:block/warped_piston_top_sticky",
+    "side": "variantvanillablocks:block/warped_piston_side",
+    "unsticky": "variantvanillablocks:block/warped_piston_top"
+  }
+}

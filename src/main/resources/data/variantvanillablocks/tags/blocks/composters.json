@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:composter",
     "variantvanillablocks:acacia_composter",
     "variantvanillablocks:bamboo_composter",
     "variantvanillablocks:birch_composter",

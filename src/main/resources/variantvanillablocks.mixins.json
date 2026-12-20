@@ -6,15 +6,36 @@
   "refmap": "variantvanillablocks.refmap.json",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "AllayAiMixin",
+    "AllayMixin",
+    "BarrelBlockEntityMixin",
     "BlockEntityTypeMixin",
+    "CartographyTableBlockMixin",
     "CartographyTableMenuMixin",
     "CatSitOnBlockGoalMixin",
     "CraftingMenuMixin",
+    "CraftingTableBlockMixin",
+    "CreativeModeTabMixin",
     "GrindstoneMenuMixin",
+    "LoomBlockMixin",
+    "LoomMenuMixin",
+    "ParrotMixin",
+    "PistonBaseBlockMixin",
+    "PistonHeadBlockMixin",
+    "PistonMovingBlockEntityMixin",
+    "PoiTypesMixin",
+    "RecordItemMixin",
+    "ShapedRecipeMixin",
     "SmithingMenuMixin",
+    "SmokerBlockEntityMixin",
     "WorkAtComposterMixin",
     "WritableBookItemMixin",
     "WrittenBookItemMixin"
+  ],
+  "client": [
+    "client.AbstractContainerScreenMixin",
+    "client.BedRendererMixin",
+    "client.PistonHeadRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

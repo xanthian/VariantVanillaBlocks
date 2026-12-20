@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:jukebox",
+    "variantvanillablocks:oak_jukebox",
+    "variantvanillablocks:spruce_jukebox",
+    "variantvanillablocks:birch_jukebox",
+    "variantvanillablocks:jungle_jukebox",
+    "variantvanillablocks:acacia_jukebox",
+    "variantvanillablocks:dark_oak_jukebox",
+    "variantvanillablocks:mangrove_jukebox",
+    "variantvanillablocks:cherry_jukebox",
+    "variantvanillablocks:bamboo_jukebox",
+    "variantvanillablocks:crimson_jukebox",
+    "variantvanillablocks:warped_jukebox"
+  ]
+}

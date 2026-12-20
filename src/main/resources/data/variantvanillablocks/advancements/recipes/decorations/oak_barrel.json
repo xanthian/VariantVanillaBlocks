@@ -34,15 +34,14 @@
   },
   "requirements": [
     [
+      "has_the_recipe",
       "has_planks",
-      "has_wood_slab",
-      "has_the_recipe"
+      "has_wood_slab"
     ]
   ],
   "rewards": {
     "recipes": [
       "minecraft:oak_barrel"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

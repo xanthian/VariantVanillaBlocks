@@ -22,14 +22,13 @@
   },
   "requirements": [
     [
-      "has_book",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_book"
     ]
   ],
   "rewards": {
     "recipes": [
       "minecraft:spruce_lectern"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

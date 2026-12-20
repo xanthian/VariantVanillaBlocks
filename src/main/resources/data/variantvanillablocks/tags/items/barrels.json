@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:barrel",
     "variantvanillablocks:acacia_barrel",
     "variantvanillablocks:bamboo_barrel",
     "variantvanillablocks:birch_barrel",

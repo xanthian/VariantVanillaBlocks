@@ -22,14 +22,13 @@
   },
   "requirements": [
     [
-      "has_flint",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_flint"
     ]
   ],
   "rewards": {
     "recipes": [
       "minecraft:cherry_fletching_table"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

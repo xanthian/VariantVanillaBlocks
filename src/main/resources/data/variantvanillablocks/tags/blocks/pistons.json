@@ -1,0 +1,15 @@
+{
+  "values": [
+    "minecraft:piston",
+    "variantvanillablocks:acacia_piston",
+    "variantvanillablocks:bamboo_piston",
+    "variantvanillablocks:birch_piston",
+    "variantvanillablocks:cherry_piston",
+    "variantvanillablocks:crimson_piston",
+    "variantvanillablocks:dark_oak_piston",
+    "variantvanillablocks:jungle_piston",
+    "variantvanillablocks:mangrove_piston",
+    "variantvanillablocks:spruce_piston",
+    "variantvanillablocks:warped_piston"
+  ]
+}

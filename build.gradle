@@ -19,11 +19,11 @@ plugins {
 }
 apply plugin: 'org.spongepowered.mixin'
 
-version = mod_version
+version = "${mod_version}+${minecraft_version}"
 group = mod_group_id
 
 base {
-    archivesName = mod_id
+    archivesName = "${mod_id}-forge"
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -78,6 +78,7 @@ minecraft {
             mods {
                 "${mod_id}" {
                     source sourceSets.main
+                    source sourceSets.test
                 }
             }
         }
@@ -101,7 +102,10 @@ minecraft {
 }
 
 repositories {
-
+    maven {
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
 }
 def resourceTargets = ['META-INF/mods.toml', 'pack.mcmeta']
 def replaceProperties = [
@@ -116,10 +120,23 @@ dependencies {
 
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-    implementation(annotationProcessor("io.github.llamalad7:mixinextras-common:0.3.2"))
-    implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.3.2")) {
-        jarJar.ranged(it, "[0.3.2,)")
+    annotationProcessor "org.spongepowered:mixin:${mixin_version}:processor"
+    implementation(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixinextras_version}"))
+    implementation(jarJar("io.github.llamalad7:mixinextras-forge:${mixinextras_version}")) {
+        jarJar.ranged(it, "[${mixinextras_version},)")
+    }
+
+    compileOnly fg.deobf("curse.maven:every-compat-628539:${every_compat_file}")
+    compileOnly fg.deobf("curse.maven:selene-499980:${moonlight_file}")
+
+    // Run with the mods we support: gradlew runClient -PcompatTest
+    if (project.hasProperty('compatTest')) {
+        runtimeOnly fg.deobf("curse.maven:every-compat-628539:${every_compat_file}")
+        runtimeOnly fg.deobf("curse.maven:selene-499980:${moonlight_file}")
+        runtimeOnly fg.deobf("curse.maven:variant-sticks-and-stuff-580723:10470783")
+        runtimeOnly fg.deobf("curse.maven:biomes-o-plenty-220318:6364065")
+        runtimeOnly fg.deobf("curse.maven:glitchcore-955399:5787839")
+        runtimeOnly fg.deobf("curse.maven:terrablender-563928:6290448")
     }
 }
 
@@ -144,7 +161,7 @@ jar {
                 "Specification-Vendor"    : mod_authors,
                 "Specification-Version"   : "1", // We are version 1 of ourselves
                 "Implementation-Title"    : project.name,
-                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Version"  : mod_version,
                 "Implementation-Vendor"   : mod_authors,
                 "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
@@ -153,10 +170,14 @@ jar {
 
 jar.finalizedBy('reobfJar')
 
+// The jar with MixinExtras bundled is the release jar
+tasks.named('jar') { archiveClassifier = 'slim' }
+tasks.named('jarJar') { archiveClassifier = '' }
+
 publishing {
     publications {
         mavenJava(MavenPublication) {
-            artifact jar
+            artifact tasks.named('jarJar')
         }
     }
     repositories {

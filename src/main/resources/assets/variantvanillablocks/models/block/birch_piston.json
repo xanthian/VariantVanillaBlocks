@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_piston",
+  "textures": {
+    "bottom": "variantvanillablocks:block/birch_piston_bottom",
+    "platform": "variantvanillablocks:block/birch_piston_top",
+    "side": "variantvanillablocks:block/birch_piston_side"
+  }
+}

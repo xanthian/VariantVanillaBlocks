@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:note_block",
+    "variantvanillablocks:oak_note_block",
+    "variantvanillablocks:spruce_note_block",
+    "variantvanillablocks:birch_note_block",
+    "variantvanillablocks:jungle_note_block",
+    "variantvanillablocks:acacia_note_block",
+    "variantvanillablocks:dark_oak_note_block",
+    "variantvanillablocks:mangrove_note_block",
+    "variantvanillablocks:cherry_note_block",
+    "variantvanillablocks:bamboo_note_block",
+    "variantvanillablocks:crimson_note_block",
+    "variantvanillablocks:warped_note_block"
+  ]
+}

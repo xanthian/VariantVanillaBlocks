@@ -1,6 +1,6 @@
 {
-  "replace": false,
   "values": [
+    "minecraft:cartography_table",
     "variantvanillablocks:acacia_cartography_table",
     "variantvanillablocks:bamboo_cartography_table",
     "variantvanillablocks:birch_cartography_table",

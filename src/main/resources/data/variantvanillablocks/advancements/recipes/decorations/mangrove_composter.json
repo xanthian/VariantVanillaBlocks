@@ -22,14 +22,13 @@
   },
   "requirements": [
     [
-      "has_mangrove_slab",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_mangrove_slab"
     ]
   ],
   "rewards": {
     "recipes": [
       "minecraft:mangrove_composter"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

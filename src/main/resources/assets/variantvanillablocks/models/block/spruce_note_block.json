@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "variantvanillablocks:block/spruce_note_block"
+  }
+}

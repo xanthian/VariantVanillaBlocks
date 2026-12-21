@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
@@ -137,6 +138,7 @@ public class CompatGameTests {
         check(chest.getType().isValid(helper.getBlockState(CENTRE)), "chest entity type");
         chest.setItem(0, new ItemStack(Items.DIAMOND));
         check(chest.getItem(0).is(Items.DIAMOND), "chest holds items");
+        check(VariantGameTests.largeChestTitle(helper, find("chest")).equals(Component.translatable("container.variantvanillablocks.large_chest", find("chest").getName())), "large chest title");
         helper.succeed();
     }
 

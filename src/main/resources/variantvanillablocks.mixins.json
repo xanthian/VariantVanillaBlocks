@@ -13,6 +13,7 @@
     "CartographyTableBlockMixin",
     "CartographyTableMenuMixin",
     "CatSitOnBlockGoalMixin",
+    "ChestBlockMixin",
     "CraftingMenuMixin",
     "CraftingTableBlockMixin",
     "CreativeModeTabMixin",
@@ -35,6 +36,7 @@
   "client": [
     "client.AbstractContainerScreenMixin",
     "client.BedRendererMixin",
+    "client.CompatChestTextureMixin",
     "client.PistonHeadRendererMixin"
   ],
   "injectors": {

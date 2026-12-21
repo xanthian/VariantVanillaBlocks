@@ -326,15 +326,18 @@ public class VariantGameTests {
                 MenuProvider provider = helper.getBlockState(CENTRE).getMenuProvider(helper.getLevel(), pos);
                 check(provider != null && provider.getDisplayName().equals(family.forWood(wood).getName()), wood + " " + family.path);
             }
-            BlockState chest = BlockFamily.CHESTS.forWood(wood).defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH);
-            helper.setBlock(CENTRE, chest.setValue(ChestBlock.TYPE, ChestType.LEFT));
-            helper.setBlock(CENTRE.relative(ChestBlock.getConnectedDirection(chest.setValue(ChestBlock.TYPE, ChestType.LEFT))),
-                    chest.setValue(ChestBlock.TYPE, ChestType.RIGHT));
-            MenuProvider provider = helper.getBlockState(CENTRE).getMenuProvider(helper.getLevel(), pos);
-            check(provider != null && provider.getDisplayName()
-                    .equals(Component.translatable("container.variantvanillablocks.large_" + wood + "_chest")), "double " + wood);
+            Block chest = BlockFamily.CHESTS.forWood(wood);
+            check(largeChestTitle(helper, chest).equals(Component.translatable("container.variantvanillablocks.large_chest", chest.getName())), "double " + wood);
         }
+        check(largeChestTitle(helper, Blocks.CHEST).equals(Component.translatable("container.chestDouble")), "double vanilla");
         helper.succeed();
+    }
+
+    static Component largeChestTitle(GameTestHelper helper, Block block) {
+        BlockState left = block.defaultBlockState().setValue(ChestBlock.FACING, Direction.NORTH).setValue(ChestBlock.TYPE, ChestType.LEFT);
+        helper.setBlock(CENTRE, left);
+        helper.setBlock(CENTRE.relative(ChestBlock.getConnectedDirection(left)), left.setValue(ChestBlock.TYPE, ChestType.RIGHT));
+        return left.getMenuProvider(helper.getLevel(), helper.absolutePos(CENTRE)).getDisplayName();
     }
 
     /** Discs go in, play, stop and come back out of every variant. */

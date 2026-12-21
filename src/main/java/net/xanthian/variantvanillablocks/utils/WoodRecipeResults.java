@@ -6,7 +6,6 @@ import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.xanthian.variantvanillablocks.block.Beds;
 import net.xanthian.variantvanillablocks.block.BlockFamily;
@@ -39,8 +38,7 @@ public final class WoodRecipeResults {
             }
         }
         for (BlockFamily family : BlockFamily.values()) {
-            // Variant Sticks and Stuff crafts its own grindstones, so ours must not replace its results.
-            if (family == BlockFamily.GRINDSTONES && ModList.get().isLoaded("vsas")) continue;
+            if (family.isReplaced()) continue;
             Map<String, Item> variants = new HashMap<>();
             for (String wood : Woods.ALL) variants.put(wood, family.forWood(wood).asItem());
             OUTPUTS.put(family.vanilla.asItem(), variants);

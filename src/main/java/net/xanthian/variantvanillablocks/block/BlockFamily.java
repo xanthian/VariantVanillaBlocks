@@ -3,6 +3,7 @@ package net.xanthian.variantvanillablocks.block;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
@@ -71,6 +72,11 @@ public enum BlockFamily {
 
     public static boolean isVariant(BlockState state, Block vanilla) {
         return isVariant(state.getBlock(), vanilla);
+    }
+
+    /** True when another mod's version is used instead: ours stay for placed blocks, but cannot be crafted and are hidden. */
+    public boolean isReplaced() {
+        return this == GRINDSTONES && ModList.get().isLoaded("vsas");
     }
 
     public Map<String, RegistryObject<Block>> variants() {

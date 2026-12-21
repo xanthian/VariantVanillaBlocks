@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
@@ -61,6 +62,7 @@ public class Initialise {
         EntityInitialise.BLOCK_ENTITIES.register(modEventBus);
         ModCreativeModTabs.CREATIVE_MODE_TABS.register(modEventBus);
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(EventPriority.LOWEST, ModCreativeModTabs::hideReplaced);
 
         if (everyCompat) modEventBus.addListener(this::construct);
     }

@@ -8,6 +8,7 @@ import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
@@ -27,6 +28,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -56,8 +59,10 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.xanthian.variantvanillablocks.Initialise;
 import net.xanthian.variantvanillablocks.block.Beds;
@@ -65,6 +70,7 @@ import net.xanthian.variantvanillablocks.block.BlockFamily;
 import net.xanthian.variantvanillablocks.block.BlockRegistration;
 import net.xanthian.variantvanillablocks.block.PistonHeads;
 import net.xanthian.variantvanillablocks.block.Woods;
+import net.xanthian.variantvanillablocks.utils.ModCreativeModTabs;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -136,6 +142,30 @@ public class VariantGameTests {
         }
     }
 
+    /** Grindstones leave every tab when Variant Sticks and Stuff replaces them; everything else stays. */
+    @GameTest(template = EMPTY)
+    public static void creativeTabs(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        CreativeModeTabs.tryRebuildTabContents(level.enabledFeatures(), true, level.registryAccess());
+        boolean replaced = ModList.get().isLoaded("vsas");
+        for (CreativeModeTab tab : CreativeModeTabs.allTabs()) {
+            for (ItemStack stack : tab.getDisplayItems()) {
+                check(!replaced || BlockFamily.of(Block.byItem(stack.getItem())) != BlockFamily.GRINDSTONES, stack + " in " + tab.getDisplayName().getString());
+            }
+        }
+        CreativeModeTab ours = ModCreativeModTabs.VVB_TAB.get();
+        for (BlockFamily family : BlockFamily.values()) {
+            boolean shown = !(replaced && family == BlockFamily.GRINDSTONES);
+            for (String wood : Woods.ALL) {
+                check(ours.contains(new ItemStack(family.forWood(wood))) == shown, wood + " " + family.path + " in our tab");
+            }
+        }
+        if (ModList.get().isLoaded("everycomp") && ModList.get().isLoaded("biomesoplenty")) {
+            Block barrel = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("everycomp", "vvb/biomesoplenty/fir_barrel"));
+            check(CreativeModeTabs.allTabs().stream().anyMatch(tab -> tab.contains(new ItemStack(barrel))), "Every Compat's blocks in a tab");
+        }
+        helper.succeed();
+    }
     /** Variants share vanilla's own POI types, ticket counts included. */
     @GameTest(template = EMPTY)
     public static void pointsOfInterestKeepVanillaTickets(GameTestHelper helper) {

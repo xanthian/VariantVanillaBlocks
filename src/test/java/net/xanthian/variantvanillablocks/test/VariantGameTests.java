@@ -1,5 +1,7 @@
 package net.xanthian.variantvanillablocks.test;
 
+import com.google.gson.JsonParser;
+import com.google.gson.JsonObject;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
@@ -73,6 +75,10 @@ import net.xanthian.variantvanillablocks.block.Woods;
 import net.xanthian.variantvanillablocks.utils.ModCreativeModTabs;
 
 import java.lang.reflect.Method;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -163,6 +169,18 @@ public class VariantGameTests {
         if (ModList.get().isLoaded("everycomp") && ModList.get().isLoaded("biomesoplenty")) {
             Block barrel = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("everycomp", "vvb/biomesoplenty/fir_barrel"));
             check(CreativeModeTabs.allTabs().stream().anyMatch(tab -> tab.contains(new ItemStack(barrel))), "Every Compat's blocks in a tab");
+        }
+        helper.succeed();
+    }
+    /** Every Compat names our blocks in other woods from these; without one the raw key is shown. */
+    @GameTest(template = EMPTY)
+    public static void everyCompatNames(GameTestHelper helper) throws IOException {
+        try (InputStream file = Initialise.class.getResourceAsStream("/assets/variantvanillablocks/lang/en_us.json")) {
+            JsonObject names = JsonParser.parseReader(new InputStreamReader(file, StandardCharsets.UTF_8)).getAsJsonObject();
+            for (BlockFamily family : BlockFamily.values()) {
+                check(names.has("block_type.variantvanillablocks." + family.path), "name for " + family.path);
+            }
+            check(names.has("block_type.variantvanillablocks.piston_head"), "name for piston_head");
         }
         helper.succeed();
     }

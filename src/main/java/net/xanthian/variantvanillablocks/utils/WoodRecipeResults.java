@@ -33,7 +33,7 @@ public final class WoodRecipeResults {
         for (String wood : Woods.ALL) {
             for (String suffix : List.of("planks", "slab", "log", "wood", "stem", "hyphae", "block")) {
                 for (String prefix : List.of("", "stripped_")) {
-                    ResourceLocation id = ResourceLocation.withDefaultNamespace(prefix + wood + "_" + suffix);
+                    ResourceLocation id = new ResourceLocation(prefix + wood + "_" + suffix);
                     if (ForgeRegistries.ITEMS.containsKey(id)) MATERIALS.put(ForgeRegistries.ITEMS.getValue(id), wood);
                 }
             }

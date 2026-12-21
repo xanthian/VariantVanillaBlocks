@@ -58,7 +58,7 @@ public class CompatGameTests {
     }
 
     private static Item item(String id) {
-        ResourceLocation key = ResourceLocation.parse(id);
+        ResourceLocation key = new ResourceLocation(id);
         check(ForgeRegistries.ITEMS.containsKey(key), "missing item " + id);
         return ForgeRegistries.ITEMS.getValue(key);
     }
@@ -74,7 +74,7 @@ public class CompatGameTests {
             Item result = grindstone(helper, planks, Items.STICK);
             check(!(ForgeRegistries.ITEMS.getKey(result).getNamespace().equals(Initialise.MOD_ID)), "vanilla sticks gave " + result);
             if (wood.equals("dark_oak")) continue;
-            check(helper.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(Initialise.MOD_ID, wood + "_grindstone")).isEmpty(), "recipe " + wood);
+            check(helper.getLevel().getRecipeManager().byKey(new ResourceLocation(Initialise.MOD_ID, wood + "_grindstone")).isEmpty(), "recipe " + wood);
             result = grindstone(helper, planks, wood.equals("oak") ? Items.STICK : item("vsas:sticks/" + wood + "_stick"));
             check(ForgeRegistries.ITEMS.getKey(result).getNamespace().equals("vsas"), wood + " sticks gave " + result);
         }
@@ -108,7 +108,7 @@ public class CompatGameTests {
 
     /**
      * The older types come from Every Compat's own module when it has one, otherwise from ours, under the same ids.
-     * Either way chests work and the placeholder point of interest that saved worlds may hold still exists.
+     * Either way chests work.
      */
     private static void everyCompatClassic(GameTestHelper helper) {
         String builtIn = "net.mehvahdjukaar.every_compat.modules.variants.VariantVanillaBlocksModule";
@@ -125,11 +125,10 @@ public class CompatGameTests {
         for (BlockFamily family : BlockFamily.values()) {
             if (List.of(BlockFamily.LOOMS, BlockFamily.JUKEBOXES, BlockFamily.NOTE_BLOCKS, BlockFamily.PISTONS,
                     BlockFamily.STICKY_PISTONS).contains(family)) continue;
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath("everycomp", "vvb/biomesoplenty/fir_" + family.path);
+            ResourceLocation id = new ResourceLocation("everycomp", "vvb/biomesoplenty/fir_" + family.path);
             check(ForgeRegistries.BLOCKS.containsKey(id), "missing " + id);
             check(ForgeRegistries.ITEMS.containsKey(id), "missing item " + id);
         }
-        check(ForgeRegistries.POI_TYPES.containsKey(ResourceLocation.fromNamespaceAndPath("everycomp", "vvb_beehive")), "legacy poi");
 
         helper.setBlock(CENTRE, find("chest"));
         if (!(helper.getBlockEntity(CENTRE) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest)) {
@@ -143,7 +142,7 @@ public class CompatGameTests {
 
     private static Block find(String path) {
         for (String module : List.of("vvb", "vvbx")) {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath("everycomp", module + "/biomesoplenty/fir_" + path);
+            ResourceLocation id = new ResourceLocation("everycomp", module + "/biomesoplenty/fir_" + path);
             if (ForgeRegistries.BLOCKS.containsKey(id)) return ForgeRegistries.BLOCKS.getValue(id);
         }
         throw new net.minecraft.gametest.framework.GameTestAssertException("missing fir_" + path);

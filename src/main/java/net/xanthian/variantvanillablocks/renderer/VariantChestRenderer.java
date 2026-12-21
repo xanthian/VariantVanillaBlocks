@@ -34,7 +34,7 @@ public class VariantChestRenderer extends ChestRenderer<VariantChestBlockEntity>
     }
 
     private static Material material(String name) {
-        return new Material(Sheets.CHEST_SHEET, ResourceLocation.fromNamespaceAndPath(Initialise.MOD_ID, "entity/chest/" + name));
+        return new Material(Sheets.CHEST_SHEET, new ResourceLocation(Initialise.MOD_ID, "entity/chest/" + name));
     }
 
     @Override

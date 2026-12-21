@@ -53,7 +53,7 @@ public final class BedRenderers {
                 Material[] colours = new Material[DyeColor.values().length];
                 for (DyeColor colour : DyeColor.values()) {
                     colours[colour.getId()] = new Material(Sheets.BED_SHEET,
-                            ResourceLocation.fromNamespaceAndPath(Initialise.MOD_ID, "entity/bed/" + wood + "_" + colour.getName()));
+                            new ResourceLocation(Initialise.MOD_ID, "entity/bed/" + wood + "_" + colour.getName()));
                 }
                 BY_WOOD.put(wood, colours);
             }

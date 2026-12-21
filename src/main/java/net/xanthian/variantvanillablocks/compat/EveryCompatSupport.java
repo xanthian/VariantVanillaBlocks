@@ -17,8 +17,6 @@ import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -41,8 +39,6 @@ import net.minecraft.world.level.block.SmokerBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegisterEvent;
 import net.xanthian.variantvanillablocks.Initialise;
 import net.xanthian.variantvanillablocks.block.Barrels;
 import net.xanthian.variantvanillablocks.block.Beehives;
@@ -70,7 +66,6 @@ import net.xanthian.variantvanillablocks.utils.ModCreativeModTabs;
 import net.xanthian.variantvanillablocks.utils.WoodRecipeResults;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -82,50 +77,25 @@ import java.util.function.Supplier;
  */
 public final class EveryCompatSupport {
 
-    /** Every Compat's own module for us, which uses this short id. Ours uses the same one, so block ids match. */
-    private static final String CLASSIC_ID = "vvb";
+    /** The module older Every Compat versions ship for us. */
     private static final String BUILT_IN_CLASS = "net.mehvahdjukaar.every_compat.modules.variants.VariantVanillaBlocksModule";
-    /** Registered by Every Compat's module so saved worlds that hold it still load. */
-    private static final ResourceLocation LEGACY_BEEHIVE_POI = ResourceLocation.fromNamespaceAndPath(EveryCompat.MOD_ID, "vvb_beehive");
-
-    private static boolean ownsClassicBlocks;
 
     private EveryCompatSupport() {
     }
 
-    /** Runs after every mod is constructed, so Every Compat's own modules are already added. */
     public static void register() {
-        ownsClassicBlocks = !hasBuiltInModule();
-        if (ownsClassicBlocks) {
-            Initialise.LOGGER.info("Every Compat has no Variant Vanilla Blocks module; adding ours");
-            EveryCompatAPI.registerModule(new ClassicBlocksModule());
-        }
+        if (!hasBuiltInModule()) EveryCompatAPI.registerModule(new ClassicBlocksModule());
         EveryCompatAPI.registerModule(new NewBlocksModule());
     }
 
-    /**
-     * True if this Every Compat version ships its own module for us. Checking the modules it added catches the class
-     * being moved or renamed; checking the class keeps ours off when its module is only turned off in its config.
-     */
+    /** Both modules use the same block ids, so ours must stay off while Every Compat has its own. */
     private static boolean hasBuiltInModule() {
-        for (CompatModule module : EveryCompatAPI.getModule(Initialise.MOD_ID)) {
-            if (CLASSIC_ID.equals(module.shortenedId())) return true;
-        }
         try {
             Class.forName(BUILT_IN_CLASS, false, EveryCompat.class.getClassLoader());
             return true;
-        } catch (ClassNotFoundException | LinkageError e) {
+        } catch (ClassNotFoundException e) {
             return false;
         }
-    }
-
-    /** Takes over Every Compat's placeholder point of interest when its module is gone. */
-    public static void registerLegacy(RegisterEvent event) {
-        event.register(Registries.POINT_OF_INTEREST_TYPE, helper -> {
-            if (ownsClassicBlocks && !ForgeRegistries.POI_TYPES.containsKey(LEGACY_BEEHIVE_POI)) {
-                helper.register(LEGACY_BEEHIVE_POI, new PoiType(Set.of(), 1, 1));
-            }
-        });
     }
 
     /** Lets our hooks (menus, villagers, discs, recipes...) recognise all of its variants, from every module. */
@@ -207,7 +177,7 @@ public final class EveryCompatSupport {
         private final SimpleEntrySet<WoodType, Block> chests;
 
         private ClassicBlocksModule() {
-            super(CLASSIC_ID);
+            super("vvb");
             Supplier<WoodType> oak = () -> VanillaWoodTypes.OAK;
             Supplier<WoodType> spruce = () -> VanillaWoodTypes.SPRUCE;
             Supplier<WoodType> acacia = () -> VanillaWoodTypes.ACACIA;

@@ -30,10 +30,10 @@ public class Initialise {
 
     public static final String MOD_ID = "variantvanillablocks";
     public static final Logger LOGGER = LogUtils.getLogger();
-    private static final boolean EVERY_COMPAT = ModList.get().isLoaded("everycomp");
+    private static boolean everyCompat = ModList.get().isLoaded("everycomp");
 
-    public Initialise(FMLJavaModLoadingContext context) {
-        IEventBus modEventBus = context.getModEventBus();
+    public Initialise() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         Barrels.init();
         Beehives.init();
@@ -62,15 +62,20 @@ public class Initialise {
         ModCreativeModTabs.CREATIVE_MODE_TABS.register(modEventBus);
         modEventBus.addListener(this::commonSetup);
 
-        if (EVERY_COMPAT) {
-            modEventBus.addListener(this::construct);
-            modEventBus.addListener(EveryCompatSupport::registerLegacy);
-        }
+        if (everyCompat) modEventBus.addListener(this::construct);
     }
 
     /** Mods are constructed in parallel; this waits until Every Compat has been. */
     private void construct(FMLConstructModEvent event) {
-        event.enqueueWork(EveryCompatSupport::register);
+        event.enqueueWork(() -> {
+            try {
+                EveryCompatSupport.register();
+            } catch (Exception | LinkageError e) {
+                // LinkageError: this version of Every Compat changed or removed something we use
+                everyCompat = false;
+                LOGGER.error("Could not add our blocks to Every Compat", e);
+            }
+        });
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -78,7 +83,7 @@ public class Initialise {
             BlockFamily.initialise();
             PistonHeads.initialise();
             WoodRecipeResults.initialise();
-            if (EVERY_COMPAT) EveryCompatSupport.link();
+            if (everyCompat) EveryCompatSupport.link();
             copyFireChances();
         });
     }

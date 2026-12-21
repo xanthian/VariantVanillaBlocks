@@ -44,7 +44,7 @@ public final class Beds {
     }
 
     public static Block vanilla(DyeColor colour) {
-        return ForgeRegistries.BLOCKS.getValue(ResourceLocation.withDefaultNamespace(colour.getName() + "_bed"));
+        return ForgeRegistries.BLOCKS.getValue(new ResourceLocation(colour.getName() + "_bed"));
     }
 
     public static Block forWood(String wood, DyeColor colour) {

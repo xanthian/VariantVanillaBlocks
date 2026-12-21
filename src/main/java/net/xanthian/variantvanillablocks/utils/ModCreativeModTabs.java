@@ -47,6 +47,6 @@ public class ModCreativeModTabs {
                     }).build());
 
     private static ResourceLocation background(String tab) {
-        return ResourceLocation.fromNamespaceAndPath(Initialise.MOD_ID, "textures/gui/container/creative_inventory/tab_" + tab + ".png");
+        return new ResourceLocation(Initialise.MOD_ID, "textures/gui/container/creative_inventory/tab_" + tab + ".png");
     }
 }

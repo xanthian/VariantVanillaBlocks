@@ -26,6 +26,7 @@ import net.xanthian.variantvanillablocks.Initialise;
 import net.xanthian.variantvanillablocks.block.BlockFamily;
 import net.xanthian.variantvanillablocks.block.PistonHeads;
 import net.xanthian.variantvanillablocks.block.Woods;
+import net.xanthian.variantvanillablocks.compat.EveryCompatSupport;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -107,22 +108,11 @@ public class CompatGameTests {
         helper.succeed();
     }
 
-    /**
-     * The older types come from Every Compat's own module when it has one, otherwise from ours, under the same ids.
-     * Either way chests work.
-     */
+    /** Our module provides the older types under Every Compat's ids, whether or not Every Compat ships its own. */
     private static void everyCompatClassic(GameTestHelper helper) {
-        String builtIn = "net.mehvahdjukaar.every_compat.modules.variants.VariantVanillaBlocksModule";
-        boolean hasBuiltIn;
-        try {
-            Class.forName(builtIn, false, CompatGameTests.class.getClassLoader());
-            hasBuiltIn = true;
-        } catch (ClassNotFoundException e) {
-            hasBuiltIn = false;
-        }
         // Every Compat's module makes its blocks from anonymous classes inside it; ours uses vanilla's.
         Block table = find("crafting_table");
-        check(table.getClass().getName().startsWith(builtIn) == hasBuiltIn, "crafting table from " + table.getClass().getName());
+        check(!table.getClass().getName().startsWith(EveryCompatSupport.BUILT_IN_CLASS), "crafting table from " + table.getClass().getName());
         for (BlockFamily family : BlockFamily.values()) {
             if (List.of(BlockFamily.LOOMS, BlockFamily.JUKEBOXES, BlockFamily.NOTE_BLOCKS, BlockFamily.PISTONS,
                     BlockFamily.STICKY_PISTONS).contains(family)) continue;

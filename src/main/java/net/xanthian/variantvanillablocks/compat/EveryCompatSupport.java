@@ -7,6 +7,7 @@ import net.mehvahdjukaar.every_compat.api.EntrySet;
 import net.mehvahdjukaar.every_compat.api.EveryCompatAPI;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.api.SimpleModule;
+import net.mehvahdjukaar.every_compat.api.TextureInfo;
 import net.mehvahdjukaar.every_compat.common_classes.CompatChestBlock;
 import net.mehvahdjukaar.every_compat.common_classes.CompatChestBlockEntity;
 import net.mehvahdjukaar.every_compat.common_classes.CompatChestBlockRenderer;
@@ -72,23 +73,26 @@ import java.util.function.Supplier;
 
 /**
  * Every Compat makes our blocks in other mods' woods. Older Every Compat versions ship their own module for our
- * original block types; when one is present it is left to do that, and only the newer types are added here.
- * Only load this class when Every Compat is installed.
+ * original block types, which recolours parts that should stay the same, like chest trim and compost. Ours replaces
+ * it under the same ids, so worlds keep their blocks. Only load this class when Every Compat is installed.
  */
 public final class EveryCompatSupport {
 
     /** The module older Every Compat versions ship for us. */
-    private static final String BUILT_IN_CLASS = "net.mehvahdjukaar.every_compat.modules.variants.VariantVanillaBlocksModule";
+    public static final String BUILT_IN_CLASS = "net.mehvahdjukaar.every_compat.modules.variants.VariantVanillaBlocksModule";
+
+    /** Set by EveryCompatMixin when it stops Every Compat adding its module. */
+    public static volatile boolean builtInSkipped;
 
     private EveryCompatSupport() {
     }
 
     public static void register() {
-        if (!hasBuiltInModule()) EveryCompatAPI.registerModule(new ClassicBlocksModule());
+        // If the mixin could not stop it, Every Compat's module keeps those ids and ours stays off.
+        if (builtInSkipped || !hasBuiltInModule()) EveryCompatAPI.registerModule(new ClassicBlocksModule());
         EveryCompatAPI.registerModule(new NewBlocksModule());
     }
 
-    /** Both modules use the same block ids, so ours must stay off while Every Compat has its own. */
     private static boolean hasBuiltInModule() {
         try {
             Class.forName(BUILT_IN_CLASS, false, EveryCompat.class.getClassLoader());
@@ -151,14 +155,17 @@ public final class EveryCompatSupport {
                     .defaultRecipe();
         }
 
-        /** Recolours the whole texture. */
+        /**
+         * Recolours the whole texture. Animated planks are not copied: Every Compat leaves some of their frames
+         * unrecoloured, so the blocks flash between woods. A texture's own animation, like the lit smoker, stays.
+         */
         void texture(SimpleEntrySet.Builder<WoodType, Block> builder, String texture) {
-            builder.addTexture(modRes("block/" + texture));
+            builder.addTexture(TextureInfo.of(modRes("block/" + texture)).noAnimation());
         }
 
         /** Recolours the texture but keeps the parts that are the same on every wood, like stone, iron and books. */
         void masked(SimpleEntrySet.Builder<WoodType, Block> builder, String texture, String mask) {
-            builder.addTextureM(modRes("block/" + texture), modRes("everycomp_masks/" + mask));
+            builder.addTexture(TextureInfo.of(modRes("block/" + texture), modRes("everycomp_masks/" + mask)).noAnimation());
         }
 
         static BlockBehaviour.Properties properties(Block vanilla, WoodType wood) {
@@ -169,8 +176,8 @@ public final class EveryCompatSupport {
     }
 
     /**
-     * The block types Every Compat used to cover itself. Names, base blocks and the short id match its module, so
-     * worlds made with it keep their blocks.
+     * The block types Every Compat's own module covers. Names, base blocks and the short id match it, so worlds made
+     * with it keep their blocks.
      */
     private static final class ClassicBlocksModule extends VariantModule {
 
@@ -187,13 +194,13 @@ public final class EveryCompatSupport {
             texture(barrels, "oak_barrel_bottom");
             masked(barrels, "oak_barrel_side", "barrel_side");
             masked(barrels, "oak_barrel_top", "barrel_top");
-            texture(barrels, "oak_barrel_top_open");
+            masked(barrels, "oak_barrel_top_open", "barrel_top_open");
             addEntry(barrels.addTile(() -> BlockEntityType.BARREL).build());
 
             var beehives = family(BlockFamily.BEEHIVES, "beehives", Beehives.SPRUCE_BEEHIVE, spruce, -1,
                     wood -> new BeehiveBlock(properties(Blocks.BEEHIVE, wood)));
             texture(beehives, "spruce_beehive_end");
-            texture(beehives, "spruce_beehive_front");
+            masked(beehives, "spruce_beehive_front", "beehive_front");
             masked(beehives, "spruce_beehive_front_honey", "beehive_front_honey");
             masked(beehives, "spruce_beehive_side", "beehive_side");
             addEntry(beehives.addTile(() -> BlockEntityType.BEEHIVE).build());
@@ -231,7 +238,7 @@ public final class EveryCompatSupport {
             var chiseledBookshelves = family(BlockFamily.CHISELED_BOOKSHELVES, "chiseled_bookshelves",
                     ChiseledBookshelves.ACACIA_CHISELED_BOOKSHELF, acacia, 300,
                     wood -> new ChiseledBookShelfBlock(properties(Blocks.CHISELED_BOOKSHELF, wood)));
-            texture(chiseledBookshelves, "acacia_chiseled_bookshelf_empty");
+            masked(chiseledBookshelves, "acacia_chiseled_bookshelf_empty", "chiseled_bookshelf_empty");
             masked(chiseledBookshelves, "acacia_chiseled_bookshelf_occupied", "chiseled_bookshelf_occupied");
             texture(chiseledBookshelves, "acacia_chiseled_bookshelf_side");
             texture(chiseledBookshelves, "acacia_chiseled_bookshelf_top");
@@ -240,7 +247,7 @@ public final class EveryCompatSupport {
             var composters = family(BlockFamily.COMPOSTERS, "composters", Composters.OAK_COMPOSTER, oak, 300,
                     wood -> new ComposterBlock(properties(Blocks.COMPOSTER, wood)));
             texture(composters, "oak_composter_bottom");
-            texture(composters, "oak_composter_side");
+            masked(composters, "oak_composter_side", "composter_side");
             texture(composters, "oak_composter_top");
             addEntry(composters.build());
 

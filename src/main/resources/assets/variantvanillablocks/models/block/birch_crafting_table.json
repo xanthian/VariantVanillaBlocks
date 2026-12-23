@@ -1,12 +1,7 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "variantvanillablocks:block/template_crafting_table",
   "textures": {
-    "down": "minecraft:block/birch_planks",
-    "east": "variantvanillablocks:block/birch_crafting_table_side",
-    "north": "variantvanillablocks:block/birch_crafting_table_front",
-    "particle": "variantvanillablocks:block/birch_crafting_table_front",
-    "south": "variantvanillablocks:block/birch_crafting_table_side",
-    "up": "variantvanillablocks:block/birch_crafting_table_top",
-    "west": "variantvanillablocks:block/birch_crafting_table_front"
+    "planks": "minecraft:block/birch_planks",
+    "top": "variantvanillablocks:block/birch_crafting_table_top"
   }
 }

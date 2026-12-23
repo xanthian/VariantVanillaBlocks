@@ -5,6 +5,8 @@ import net.mehvahdjukaar.every_compat.api.AbstractSimpleEntrySet;
 import net.mehvahdjukaar.every_compat.api.CompatModule;
 import net.mehvahdjukaar.every_compat.api.EntrySet;
 import net.mehvahdjukaar.every_compat.api.EveryCompatAPI;
+import net.mehvahdjukaar.every_compat.api.PaletteStrategies;
+import net.mehvahdjukaar.every_compat.api.PaletteStrategy;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.every_compat.api.SimpleModule;
 import net.mehvahdjukaar.every_compat.api.TextureInfo;
@@ -15,6 +17,8 @@ import net.mehvahdjukaar.every_compat.common_classes.CompatChestItem;
 import net.mehvahdjukaar.every_compat.common_classes.CompatChestTexture;
 import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
+import net.mehvahdjukaar.moonlight.api.resources.textures.Palette;
+import net.mehvahdjukaar.moonlight.api.resources.textures.PaletteColor;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
 import net.minecraft.core.registries.Registries;
@@ -67,6 +71,8 @@ import net.xanthian.variantvanillablocks.utils.ModCreativeModTabs;
 import net.xanthian.variantvanillablocks.utils.WoodRecipeResults;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -84,7 +90,40 @@ public final class EveryCompatSupport {
     /** Set by EveryCompatMixin when it stops Every Compat adding its module. */
     public static volatile boolean builtInSkipped;
 
+    /**
+     * Set while our chest textures are made, so they get one steady frame. Every Compat copies the animation of
+     * animated planks onto chests and leaves some frames unrecoloured, so they flash between woods.
+     */
+    public static final ThreadLocal<Boolean> STEADY_CHESTS = ThreadLocal.withInitial(() -> false);
+
+    /**
+     * The wood's planks colours, leaving out specks: colours on under 4% of the planks, like Nemora's sparkles.
+     * Every Compat spreads every colour across the block, so a few bright specks became big pale streaks. Normal
+     * planks have no colour that rare, so they are unchanged.
+     */
+    static final PaletteStrategy PLANKS_WITHOUT_SPECKS = PaletteStrategies.registerCached((type, manager) -> {
+        var planks = PaletteStrategies.MAIN_CHILD.getPaletteAndAnimation(type, manager);
+        return PaletteStrategy.PaletteAndAnimation.of(withoutSpecks(planks.palette()), planks.animation());
+    });
+
     private EveryCompatSupport() {
+    }
+
+    /** Copies of the palettes without their specks, keeping at least three colours. */
+    public static List<Palette> withoutSpecks(List<Palette> palettes) {
+        List<Palette> result = new ArrayList<>(palettes.size());
+        for (Palette palette : palettes) {
+            Palette copy = palette.copy();
+            int total = 0;
+            for (PaletteColor color : copy.getValues()) total += color.getOccurrence();
+            List<PaletteColor> specks = new ArrayList<>();
+            for (PaletteColor color : copy.getValues()) {
+                if (color.getOccurrence() * 25 < total) specks.add(color);
+            }
+            if (copy.size() - specks.size() >= 3) specks.forEach(copy::remove);
+            result.add(copy);
+        }
+        return result;
     }
 
     public static void register() {
@@ -160,12 +199,13 @@ public final class EveryCompatSupport {
          * unrecoloured, so the blocks flash between woods. A texture's own animation, like the lit smoker, stays.
          */
         void texture(SimpleEntrySet.Builder<WoodType, Block> builder, String texture) {
-            builder.addTexture(TextureInfo.of(modRes("block/" + texture)).noAnimation());
+            builder.addTexture(TextureInfo.of(modRes("block/" + texture)).setPalette(PLANKS_WITHOUT_SPECKS).noAnimation());
         }
 
         /** Recolours the texture but keeps the parts that are the same on every wood, like stone, iron and books. */
         void masked(SimpleEntrySet.Builder<WoodType, Block> builder, String texture, String mask) {
-            builder.addTexture(TextureInfo.of(modRes("block/" + texture), modRes("everycomp_masks/" + mask)).noAnimation());
+            builder.addTexture(TextureInfo.of(modRes("block/" + texture), modRes("everycomp_masks/" + mask))
+                    .setPalette(PLANKS_WITHOUT_SPECKS).noAnimation());
         }
 
         static BlockBehaviour.Properties properties(Block vanilla, WoodType wood) {
@@ -254,9 +294,8 @@ public final class EveryCompatSupport {
             var craftingTables = family(BlockFamily.CRAFTING_TABLES, "crafting_tables",
                     CraftingTables.SPRUCE_CRAFTING_TABLE, spruce, 300,
                     wood -> new CraftingTableBlock(properties(Blocks.CRAFTING_TABLE, wood)));
-            masked(craftingTables, "spruce_crafting_table_front", "crafting_table_front");
-            masked(craftingTables, "spruce_crafting_table_side", "crafting_table_side");
-            // The same on every wood, but the models still need a copy under each name.
+            // The sides are the wood's planks under one frame-and-tools overlay that every wood shares, so
+            // animated planks show through. The top is the same on every wood, but each model needs a copy.
             craftingTables.copyTexture(modRes("block/spruce_crafting_table_top"));
             addEntry(craftingTables.build());
 
@@ -310,13 +349,20 @@ public final class EveryCompatSupport {
         @Override
         public void addDynamicClientResources(Consumer<ResourceGenTask> executor) {
             super.addDynamicClientResources(executor);
-            executor.accept((manager, sink) -> chests.blocks.forEach((wood, block) -> {
-                for (String part : new String[]{"chest", "chest_left", "chest_right"}) {
-                    CompatChestTexture.generateChestTexture(sink, manager, shortenedId(), wood,
-                            modRes("entity/chest/acacia_" + part), modRes("everycomp_masks/" + part),
-                            modRes("everycomp_masks/" + part + "_overlay"), null);
+            executor.accept((manager, sink) -> {
+                STEADY_CHESTS.set(true);
+                try {
+                    chests.blocks.forEach((wood, block) -> {
+                        for (String part : new String[]{"chest", "chest_left", "chest_right"}) {
+                            CompatChestTexture.generateChestTexture(sink, manager, shortenedId(), wood,
+                                    modRes("entity/chest/acacia_" + part), modRes("everycomp_masks/" + part),
+                                    modRes("everycomp_masks/" + part + "_overlay"), null);
+                        }
+                    });
+                } finally {
+                    STEADY_CHESTS.set(false);
                 }
-            }));
+            });
         }
     }
 

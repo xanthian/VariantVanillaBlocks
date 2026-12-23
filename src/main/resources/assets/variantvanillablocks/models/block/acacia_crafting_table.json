@@ -1,12 +1,7 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "variantvanillablocks:block/template_crafting_table",
   "textures": {
-    "down": "minecraft:block/acacia_planks",
-    "east": "variantvanillablocks:block/acacia_crafting_table_side",
-    "north": "variantvanillablocks:block/acacia_crafting_table_front",
-    "particle": "variantvanillablocks:block/acacia_crafting_table_front",
-    "south": "variantvanillablocks:block/acacia_crafting_table_side",
-    "up": "variantvanillablocks:block/acacia_crafting_table_top",
-    "west": "variantvanillablocks:block/acacia_crafting_table_front"
+    "planks": "minecraft:block/acacia_planks",
+    "top": "variantvanillablocks:block/acacia_crafting_table_top"
   }
 }

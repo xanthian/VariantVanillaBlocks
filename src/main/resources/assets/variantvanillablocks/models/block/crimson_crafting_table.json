@@ -1,12 +1,7 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "variantvanillablocks:block/template_crafting_table",
   "textures": {
-    "down": "minecraft:block/crimson_planks",
-    "east": "variantvanillablocks:block/crimson_crafting_table_side",
-    "north": "variantvanillablocks:block/crimson_crafting_table_front",
-    "particle": "variantvanillablocks:block/crimson_crafting_table_front",
-    "south": "variantvanillablocks:block/crimson_crafting_table_side",
-    "up": "variantvanillablocks:block/crimson_crafting_table_top",
-    "west": "variantvanillablocks:block/crimson_crafting_table_front"
+    "planks": "minecraft:block/crimson_planks",
+    "top": "variantvanillablocks:block/crimson_crafting_table_top"
   }
 }

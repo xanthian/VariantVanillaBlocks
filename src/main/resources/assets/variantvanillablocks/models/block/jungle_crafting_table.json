@@ -1,12 +1,7 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "variantvanillablocks:block/template_crafting_table",
   "textures": {
-    "down": "minecraft:block/jungle_planks",
-    "east": "variantvanillablocks:block/jungle_crafting_table_side",
-    "north": "variantvanillablocks:block/jungle_crafting_table_front",
-    "particle": "variantvanillablocks:block/jungle_crafting_table_front",
-    "south": "variantvanillablocks:block/jungle_crafting_table_side",
-    "up": "variantvanillablocks:block/jungle_crafting_table_top",
-    "west": "variantvanillablocks:block/jungle_crafting_table_front"
+    "planks": "minecraft:block/jungle_planks",
+    "top": "variantvanillablocks:block/jungle_crafting_table_top"
   }
 }

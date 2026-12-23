@@ -1,12 +1,7 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "variantvanillablocks:block/template_crafting_table",
   "textures": {
-    "down": "minecraft:block/warped_planks",
-    "east": "variantvanillablocks:block/warped_crafting_table_side",
-    "north": "variantvanillablocks:block/warped_crafting_table_front",
-    "particle": "variantvanillablocks:block/warped_crafting_table_front",
-    "south": "variantvanillablocks:block/warped_crafting_table_side",
-    "up": "variantvanillablocks:block/warped_crafting_table_top",
-    "west": "variantvanillablocks:block/warped_crafting_table_front"
+    "planks": "minecraft:block/warped_planks",
+    "top": "variantvanillablocks:block/warped_crafting_table_top"
   }
 }

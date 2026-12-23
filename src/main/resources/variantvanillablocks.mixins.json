@@ -37,6 +37,7 @@
   "client": [
     "client.AbstractContainerScreenMixin",
     "client.BedRendererMixin",
+    "client.CompatChestTextureMixin",
     "client.PistonHeadRendererMixin"
   ],
   "injectors": {
